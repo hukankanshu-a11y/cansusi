@@ -1,12 +1,263 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>参宿四药物科普</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>参宿四药物科普</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Microsoft YaHei",sans-serif;
+  background:#f3f6fb;color:#202b3c;
+  transition:.2s
+}
+header{
+  background:linear-gradient(135deg,#1769d2,#42a5f5);
+  color:white;padding:30px 20px;
+  border-radius:0 0 25px 25px
+}
+header h1{margin:0;font-size:27px}
+header p{opacity:.9}
+.container{max-width:850px;margin:auto;padding:18px}
+.search{
+  width:100%;padding:15px;
+  border:1px solid #ddd;border-radius:12px;
+  font-size:16px;margin:12px 0
+}
+button{
+  cursor:pointer;border:0;border-radius:10px;
+  padding:10px 15px;font-size:14px
+}
+.darkbtn{background:#17365e;color:white}
+.categories{
+  display:flex;gap:8px;flex-wrap:wrap;margin:15px 0
+}
+.categories button{background:#e2edff;color:#1769d2}
+.categories button.active{background:#1769d2;color:white}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px
+}
+.card{
+  background:white;padding:18px;
+  border-radius:15px;
+  box-shadow:0 3px 12px #0000000c
+}
+.card h3{margin:5px 0 10px}
+.tag{
+  display:inline-block;background:#e6f1ff;
+  color:#1769d2;padding:5px 9px;
+  border-radius:20px;font-size:12px
+}
+.card button{
+  background:#1769d2;color:white;
+  margin-top:12px;width:100%
+}
+.notice{
+  background:#fff4db;color:#795400;
+  padding:15px;border-radius:12px;
+  margin:20px 0;line-height:1.7
+}
+footer{text-align:center;padding:25px;color:#777;font-size:13px}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#0009;z-index:10;
+  align-items:center;justify-content:center;
+  padding:15px
+}
+.modal-content{
+  background:white;color:#202b3c;
+  border-radius:18px;padding:22px;
+  width:100%;max-width:500px;
+  max-height:85vh;overflow:auto
+}
+.modal-content button{background:#1769d2;color:white}
+a{color:#1769d2}
+body.dark{background:#111827;color:#eee}
+body.dark .card,body.dark .modal-content{
+  background:#263449;color:#eee
+}
+body.dark .search{background:#263449;color:white;border-color:#536176}
+body.dark .categories button{background:#263449;color:#9bc5ff}
+body.dark .categories button.active{background:#1769d2;color:white}
+body.dark .notice{background:#493c22;color:#ffe3a1}
+@media(max-width:450px){
+ header h1{font-size:23px}
+ .container{padding:13px}
+}
+</style>
 </head>
 <body>
-  <h1>参宿基主药物科普网站</h1>
-  <p>网站建设中，敬请期待全部建设由参宿一人贡献tg@MOLTHP...</p>
+
+<header>
+  <h1>💊 参宿四药物科普</h1>
+  <p>探索药物知识 · 科学认识药物 · 安全用药</p>
+  <button class="darkbtn" onclick="toggleDark()">🌙 切换深色模式</button>
+</header>
+
+<main class="container">
+  <h2>药物百科</h2>
+  <p>搜索你想了解的药物名称</p>
+
+  <input class="search" id="search"
+    placeholder="🔍 搜索药物，例如：布洛芬"
+    oninput="render()">
+
+  <h3>药物分类</h3>
+  <div class="categories" id="categories"></div>
+
+  <h3>药物列表</h3>
+  <div class="grid" id="drugList"></div>
+
+  <div class="notice">
+    ⚠️ <b>安全提醒</b><br>
+    本网站仅用于药物知识科普，不提供诊断、处方或个体化用药建议。
+    药物可能存在禁忌、不良反应及相互作用。
+    请阅读当地正规药品说明书，并在医生或药师指导下使用。
+    不要自行开始、停止或更改药物治疗。
+  </div>
+
+  <h3>资料来源</h3>
+  <p>
+    <a href="https://www.nhs.uk/medicines/" target="_blank">英国 NHS 药物资料</a><br><br>
+    <a href="https://medlineplus.gov/druginformation.html" target="_blank">美国 MedlinePlus 药物资料</a><br><br>
+    <a href="https://www.who.int/" target="_blank">世界卫生组织 WHO</a>
+  </p>
+</main>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+  <div class="modal-content">
+    <div id="detail"></div>
+    <button onclick="closeModal()">关闭详情</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 参宿四药物科普<br>
+  科学科普，安全第一
+</footer>
+
+<script>
+const drugs = [
+{
+ name:"对乙酰氨基酚",
+ english:"Paracetamol",
+ category:"解热镇痛",
+ use:"用于缓解疼痛和发热。",
+ side:"过量可能造成严重肝损伤。部分复方感冒药也含有该成分。",
+ warning:"注意检查其他药物是否含有相同成分。有肝脏疾病或经常饮酒者应先咨询医生或药师。"
+},
+{
+ name:"布洛芬",
+ english:"Ibuprofen",
+ category:"解热镇痛",
+ use:"属于非甾体抗炎药，可用于缓解疼痛、炎症和发热。",
+ side:"可能引起胃部不适、消化道出血或肾脏相关不良反应。",
+ warning:"胃溃疡、肾脏疾病、部分心血管疾病患者及孕期人群需要特别咨询专业人员。"
+},
+{
+ name:"氯雷他定",
+ english:"Loratadine",
+ category:"抗过敏",
+ use:"用于缓解部分过敏症状，如打喷嚏、流鼻涕和皮肤瘙痒。",
+ side:"可能出现头痛、疲倦或嗜睡。",
+ warning:"有肝肾疾病或正在使用其他药物的人，应咨询医生或药师。"
+},
+{
+ name:"西替利嗪",
+ english:"Cetirizine",
+ category:"抗过敏",
+ use:"一种抗组胺药，可用于缓解过敏性鼻炎和荨麻疹相关症状。",
+ side:"可能出现嗜睡、疲劳或口干。",
+ warning:"使用后如果出现困倦，应避免驾驶或操作危险设备。"
+},
+{
+ name:"阿莫西林",
+ english:"Amoxicillin",
+ category:"抗感染",
+ use:"一种青霉素类抗生素，用于治疗某些细菌感染。",
+ side:"可能出现腹泻、恶心、皮疹等反应。",
+ warning:"不能治疗普通感冒等病毒感染。可能引起严重过敏，必须遵医嘱使用，不要自行购买或分享抗生素。"
+},
+{
+ name:"奥美拉唑",
+ english:"Omeprazole",
+ category:"消化系统",
+ use:"一种质子泵抑制剂，用于减少胃酸分泌。",
+ side:"可能出现头痛、腹痛、恶心或腹泻。",
+ warning:"长期使用可能存在其他风险。持续胃部不适或出现严重症状时应及时就医。"
+}
+];
+
+const types=["全部","解热镇痛","抗过敏","抗感染","消化系统"];
+let current="全部";
+
+function renderCategories(){
+ document.getElementById("categories").innerHTML=
+ types.map(t=>`<button class="${current===t?'active':''}"
+ onclick="choose('${t}')">${t}</button>`).join("");
+}
+
+function choose(t){
+ current=t;
+ render();
+}
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=drugs.filter(d=>
+ (current==="全部"||d.category===current)&&
+ (d.name.toLowerCase().includes(q)||
+ d.english.toLowerCase().includes(q)||
+ d.category.includes(q))
+ );
+
+ renderCategories();
+
+ document.getElementById("drugList").innerHTML=
+ filtered.length?filtered.map((d,i)=>`
+ <div class="card">
+   <span class="tag">${d.category}</span>
+   <h3>💊 ${d.name}</h3>
+   <p>${d.english}</p>
+   <p>${d.use}</p>
+   <button onclick="showDetail('${d.name}')">查看详细介绍</button>
+ </div>`).join("")
+ :"<p>没有找到相关药物，试试其他关键词。</p>";
+}
+
+function showDetail(name){
+ const d=drugs.find(x=>x.name===name);
+ if(!d)return;
+ document.getElementById("detail").innerHTML=`
+ <h2>💊 ${d.name}</h2>
+ <p><b>英文名称：</b>${d.english}</p>
+ <p><b>药物分类：</b>${d.category}</p>
+ <hr>
+ <h3>主要用途</h3><p>${d.use}</p>
+ <h3>可能的不良反应</h3><p>${d.side}</p>
+ <h3>注意事项</h3><p>${d.warning}</p>
+ <p style="color:#b45309">以上为一般性科普，不代表适合每个人。</p>
+ `;
+ document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+
+function closeOutside(e){
+ if(e.target.id==="modal")closeModal();
+}
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
+}
+
+render();
+</script>
 </body>
 </html>
