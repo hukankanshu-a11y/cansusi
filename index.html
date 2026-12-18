@@ -1,73 +1,448 @@
 
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>药物科普实验室</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#0b1220;color:#edf3ff;
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+:root {
+ --bg:#080d19;
+ --text:#edf4ff;
+ --muted:#a9bad3;
+ --glass:rgba(255,255,255,.075);
+ --glass-border:rgba(255,255,255,.15);
+ --input:rgba(255,255,255,.08);
+ --accent:#65a5ff;
+ --shadow:rgba(0,0,0,.25);
+ --orb1:rgba(54,130,255,.32);
+ --orb2:rgba(151,76,255,.25);
+}
+
+body.white-mode {
+ --bg:#e9edf4;
+ --text:#172033;
+ --muted:#64748b;
+ --glass:rgba(255,255,255,.57);
+ --glass-border:rgba(255,255,255,.85);
+ --input:rgba(255,255,255,.55);
+ --accent:#397ce5;
+ --shadow:rgba(50,65,90,.12);
+ --orb1:rgba(74,144,255,.18);
+ --orb2:rgba(164,104,255,.15);
+}
+
+body {
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
  font-family:Arial,"Microsoft YaHei",sans-serif;
+ transition:background .5s,color .5s;
+ overflow-x:hidden;
 }
-header{
- padding:16px 5%;display:flex;justify-content:space-between;
- align-items:center;background:#121d30;
- border-bottom:1px solid #263650;
- position:sticky;top:0;
+
+/* 动态背景 */
+.background {
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ z-index:-1;
+ pointer-events:none;
 }
-h1{font-size:23px}
-button,select,input,textarea{
- padding:10px;border-radius:9px;border:1px solid #34445e;
- background:#17243a;color:white;
+
+.orb {
+ position:absolute;
+ width:350px;
+ height:350px;
+ border-radius:50%;
+ filter:blur(90px);
+ animation:float 12s ease-in-out infinite alternate;
+ background:var(--orb1);
 }
-button{cursor:pointer}
-.primary{background:#4389ee;border:0}
-main{max-width:1000px;margin:35px auto;padding:15px}
-.hero{
- padding:35px;background:#172b47;
- border-radius:18px;margin-bottom:25px;
+
+.orb:nth-child(1) {
+ top:-100px;
+ left:-100px;
 }
-.hero h2{font-size:30px}
-.notice{color:#f5d994;font-size:13px}
-.toolbar{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
-#search{flex:1;min-width:180px}
-#articles{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
- gap:15px;
+
+.orb:nth-child(2) {
+ right:-100px;
+ top:35%;
+ background:var(--orb2);
+ animation-delay:-5s;
 }
-.card{
- background:#121d30;border:1px solid #263650;
- border-radius:14px;padding:18px;
+
+.orb:nth-child(3) {
+ bottom:-180px;
+ left:35%;
+ animation-delay:-8s;
 }
-.tag{color:#6ea8fe;font-size:13px}
-.card h3{margin:10px 0}
-.content{white-space:pre-wrap;color:#b8c6da;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px;margin-top:15px}
-.danger{color:#ff8585}
-.modal{
- display:none;position:fixed;inset:0;background:#000b;
- align-items:center;justify-content:center;padding:15px;
+
+@keyframes float {
+ from {transform:translate(0,0) scale(1)}
+ to {transform:translate(100px,80px) scale(1.3)}
 }
-.modal.show{display:flex}
-.dialog{
- background:#121d30;padding:22px;border-radius:16px;
- width:100%;max-width:550px;max-height:90vh;overflow:auto;
+
+/* 玻璃通用效果 */
+.glass {
+ background:var(--glass);
+ border:1px solid var(--glass-border);
+ backdrop-filter:blur(22px);
+ -webkit-backdrop-filter:blur(22px);
+ box-shadow:0 12px 40px var(--shadow);
 }
-.field{margin:14px 0}
-.field label{display:block;margin-bottom:7px;color:#aabbd2}
-.field input,.field textarea,.field select{width:100%}
-textarea{min-height:180px;resize:vertical}
-.empty{color:#9aabc4;text-align:center;padding:40px}
+
+/* 顶部导航 */
+header {
+ position:sticky;
+ top:0;
+ z-index:10;
+ padding:15px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ background:var(--glass);
+ backdrop-filter:blur(25px);
+ -webkit-backdrop-filter:blur(25px);
+ border-bottom:1px solid var(--glass-border);
+}
+
+h1 {
+ font-size:22px;
+ letter-spacing:1px;
+}
+
+.header-actions {
+ display:flex;
+ gap:9px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+/* 输入框和按钮 */
+button,select,input,textarea {
+ padding:11px 14px;
+ border-radius:12px;
+ border:1px solid var(--glass-border);
+ background:var(--input);
+ color:var(--text);
+ backdrop-filter:blur(15px);
+ -webkit-backdrop-filter:blur(15px);
+ font-size:14px;
+ outline:none;
+ transition:.3s;
+}
+
+select option {
+ background:#17243a;
+ color:white;
+}
+
+button {
+ cursor:pointer;
+}
+
+button:hover {
+ transform:translateY(-3px);
+ box-shadow:0 8px 22px var(--shadow);
+ border-color:var(--accent);
+}
+
+button:active {
+ transform:scale(.96);
+}
+
+.primary {
+ background:linear-gradient(135deg,#4389ee,#875cf5);
+ border:0;
+ color:white;
+ box-shadow:0 5px 20px rgba(67,137,238,.3);
+}
+
+.theme-btn {
+ background:var(--glass);
+}
+
+/* 主体 */
+main {
+ max-width:1100px;
+ margin:35px auto;
+ padding:15px;
+}
+
+/* 首页 */
+.hero {
+ padding:38px;
+ border-radius:22px;
+ margin-bottom:25px;
+ position:relative;
+ overflow:hidden;
+ animation:appear .8s ease;
+}
+
+.hero::after {
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ border-radius:50%;
+ right:-50px;
+ top:-70px;
+ background:var(--orb1);
+ filter:blur(35px);
+ pointer-events:none;
+}
+
+.hero h2 {
+ font-size:30px;
+ margin-bottom:13px;
+}
+
+.hero p {
+ margin-top:10px;
+ line-height:1.8;
+ color:var(--muted);
+}
+
+.notice {
+ color:#e7bc65 !important;
+ font-size:13px;
+}
+
+/* 工具栏 */
+.toolbar {
+ display:flex;
+ gap:10px;
+ margin:20px 0;
+ flex-wrap:wrap;
+}
+
+#search {
+ flex:1;
+ min-width:180px;
+}
+
+/* 文章列表 */
+#articles {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:18px;
+}
+
+.card {
+ padding:20px;
+ border-radius:19px;
+ position:relative;
+ overflow:hidden;
+ transition:transform .35s,box-shadow .35s,border .35s;
+ animation:appear .55s ease backwards;
+}
+
+.card:hover {
+ transform:translateY(-7px);
+ border-color:var(--accent);
+ box-shadow:0 18px 45px var(--shadow);
+}
+
+.card::before {
+ content:"";
+ position:absolute;
+ top:0;
+ left:-120%;
+ width:70%;
+ height:100%;
+ background:linear-gradient(
+  110deg,
+  transparent,
+  rgba(255,255,255,.08),
+  transparent
+ );
+ transform:skewX(-20deg);
+ transition:.7s;
+ pointer-events:none;
+}
+
+.card:hover::before {
+ left:150%;
+}
+
+.tag {
+ color:var(--accent);
+ font-size:13px;
+}
+
+.card h3 {
+ margin:12px 0;
+ font-size:19px;
+}
+
+.content {
+ white-space:pre-wrap;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+ line-height:1.8;
+}
+
+.actions {
+ display:flex;
+ gap:9px;
+ margin-top:17px;
+}
+
+.danger {
+ color:#ff8585;
+}
+
+/* 弹窗 */
+.modal {
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:rgba(0,0,0,.48);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.modal.show {
+ display:flex;
+ animation:fadeIn .3s ease;
+}
+
+.dialog {
+ background:var(--glass);
+ border:1px solid var(--glass-border);
+ backdrop-filter:blur(35px);
+ -webkit-backdrop-filter:blur(35px);
+ box-shadow:0 25px 80px rgba(0,0,0,.3);
+ padding:25px;
+ border-radius:23px;
+ width:100%;
+ max-width:550px;
+ max-height:90vh;
+ overflow:auto;
+ animation:dialogIn .35s ease;
+}
+
+.dialog h2 {
+ margin-bottom:20px;
+}
+
+.field {
+ margin:15px 0;
+}
+
+.field label {
+ display:block;
+ margin-bottom:8px;
+ color:var(--muted);
+}
+
+.field input,
+.field textarea,
+.field select {
+ width:100%;
+}
+
+textarea {
+ min-height:180px;
+ resize:vertical;
+ line-height:1.7;
+}
+
+.empty {
+ color:var(--muted);
+ text-align:center;
+ padding:45px 10px;
+ grid-column:1/-1;
+}
+
+/* 动画 */
+@keyframes appear {
+ from {
+  opacity:0;
+  transform:translateY(20px);
+ }
+ to {
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+@keyframes fadeIn {
+ from {opacity:0}
+ to {opacity:1}
+}
+
+@keyframes dialogIn {
+ from {
+  opacity:0;
+  transform:scale(.92) translateY(15px);
+ }
+ to {
+  opacity:1;
+  transform:scale(1) translateY(0);
+ }
+}
+
+@media(max-width:600px) {
+ header {
+  padding:13px 4%;
+ }
+ h1 {
+  font-size:18px;
+ }
+ .hero {
+  padding:25px;
+ }
+ .hero h2 {
+  font-size:25px;
+ }
+ .header-actions {
+  width:100%;
+ }
+ .header-actions select {
+  flex:1;
+ }
+ .toolbar button {
+  flex:1;
+ }
+}
+
+/* 减少动态效果设置 */
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  animation:none !important;
+  transition:none !important;
+ }
+}
 </style>
 </head>
+
 <body>
+
+<div class="background">
+ <div class="orb"></div>
+ <div class="orb"></div>
+ <div class="orb"></div>
+</div>
 
 <header>
  <h1>⚕ 药物科普实验室</h1>
- <div>
+
+ <div class="header-actions">
   <select id="filter">
    <option value="全部">药物分类</option>
    <option>OD药</option>
@@ -75,12 +450,20 @@ textarea{min-height:180px;resize:vertical}
    <option>实验报告</option>
    <option value="自定义">自定义分类</option>
   </select>
-  <button class="primary" onclick="openEditor()">＋ 新建</button>
+
+  <button class="theme-btn" id="themeBtn">
+   ◐ 黑白模式
+  </button>
+
+  <button class="primary" onclick="openEditor()">
+   ＋ 新建
+  </button>
  </div>
 </header>
 
 <main>
- <section class="hero">
+
+ <section class="hero glass">
   <h2>药物科普实验室</h2>
   <p>认识药物，了解风险，用科学知识保护自己。</p>
   <p class="notice">
@@ -91,22 +474,32 @@ textarea{min-height:180px;resize:vertical}
 
  <div class="toolbar">
   <input id="search" placeholder="搜索文章...">
+
   <button onclick="exportData()">导出备份</button>
-  <button onclick="document.getElementById('file').click()">导入备份</button>
+
+  <button onclick="document.getElementById('file').click()">
+   导入备份
+  </button>
+
   <input type="file" id="file" accept=".json" hidden>
  </div>
 
  <section id="articles"></section>
+
 </main>
 
 <div class="modal" id="modal">
  <div class="dialog">
+
   <h2 id="formTitle">新建文章</h2>
+
   <form id="form">
+
    <div class="field">
     <label>文章标题</label>
     <input id="title" required maxlength="100">
    </div>
+
    <div class="field">
     <label>文章分类</label>
     <select id="category">
@@ -116,41 +509,83 @@ textarea{min-height:180px;resize:vertical}
      <option>自定义</option>
     </select>
    </div>
+
    <div class="field" id="customBox" style="display:none">
     <label>自定义分类名称</label>
     <input id="custom">
    </div>
+
    <div class="field">
     <label>文章内容</label>
     <textarea id="content" required
      placeholder="在这里编辑你的科普文章..."></textarea>
    </div>
+
    <button class="primary" type="submit">保存</button>
    <button type="button" onclick="closeEditor()">取消</button>
+
   </form>
  </div>
 </div>
 
 <script>
 const KEY="my_medicine_articles";
-let data=JSON.parse(localStorage.getItem(KEY)||"[]");
+const THEME_KEY="medicine_theme";
+
+let data=[];
+
+try {
+ const stored=JSON.parse(localStorage.getItem(KEY)||"[]");
+ data=Array.isArray(stored)?stored:[];
+} catch {
+ data=[];
+}
+
 let editing=null;
 
 const $=id=>document.getElementById(id);
 
-function save(){
+/* 黑白和彩色模式 */
+function applyTheme(theme) {
+ document.body.classList.toggle(
+  "white-mode",
+  theme==="white"
+ );
+
+ $("themeBtn").textContent=
+  theme==="white"?"◉ 彩色模式":"◐ 黑白模式";
+
+ localStorage.setItem(THEME_KEY,theme);
+}
+
+applyTheme(localStorage.getItem(THEME_KEY)||"dark");
+
+$("themeBtn").onclick=()=>{
+ const next=document.body.classList.contains("white-mode")
+  ?"dark":"white";
+
+ applyTheme(next);
+};
+
+/* 保存 */
+function save() {
  localStorage.setItem(KEY,JSON.stringify(data));
  render();
 }
 
-function escapeHTML(s){
+/* 防止HTML注入 */
+function escapeHTML(s) {
  return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  })[c]);
 }
 
-function render(){
+/* 显示文章 */
+function render() {
  const filter=$("filter").value;
  const q=$("search").value.toLowerCase();
 
@@ -165,20 +600,32 @@ function render(){
    (a.title+a.content+a.category).toLowerCase().includes(q);
  });
 
- $("articles").innerHTML=list.length?list.map(a=>`
-  <div class="card">
+ $("articles").innerHTML=list.length
+ ?list.map(a=>`
+  <div class="card glass">
    <span class="tag">${escapeHTML(a.category)}</span>
+
    <h3>${escapeHTML(a.title)}</h3>
+
    <div class="content">${escapeHTML(a.content)}</div>
+
    <div class="actions">
-    <button onclick="editArticle('${a.id}')">编辑</button>
-    <button class="danger" onclick="deleteArticle('${a.id}')">删除</button>
+    <button onclick="editArticle('${escapeHTML(a.id)}')">
+     编辑
+    </button>
+
+    <button class="danger"
+     onclick="deleteArticle('${escapeHTML(a.id)}')">
+     删除
+    </button>
    </div>
   </div>
- `).join(""):'<div class="empty">暂无文章，点击右上角新建内容。</div>';
+ `).join("")
+ :'<div class="empty">暂无文章，点击右上角新建内容。</div>';
 }
 
-function openEditor(){
+/* 新建 */
+function openEditor() {
  editing=null;
  $("formTitle").textContent="新建文章";
  $("form").reset();
@@ -186,53 +633,78 @@ function openEditor(){
  $("modal").classList.add("show");
 }
 
-function closeEditor(){
+/* 关闭 */
+function closeEditor() {
  $("modal").classList.remove("show");
 }
 
-function editArticle(id){
+/* 编辑 */
+function editArticle(id) {
  const a=data.find(x=>x.id===id);
  if(!a)return;
+
  editing=id;
+
  $("formTitle").textContent="编辑文章";
  $("title").value=a.title;
+
  const known=["OD药","毒品类","实验报告"];
- $("category").value=known.includes(a.category)?a.category:"自定义";
- $("custom").value=known.includes(a.category)?"":a.category;
+
+ $("category").value=known.includes(a.category)
+  ?a.category:"自定义";
+
+ $("custom").value=known.includes(a.category)
+  ?"":a.category;
+
  $("customBox").style.display=
   $("category").value==="自定义"?"block":"none";
+
  $("content").value=a.content;
+
  $("modal").classList.add("show");
 }
 
-function deleteArticle(id){
+/* 删除 */
+function deleteArticle(id) {
  if(!confirm("确定删除这篇文章吗？"))return;
+
  data=data.filter(a=>a.id!==id);
  save();
 }
 
+/* 分类切换 */
 $("category").onchange=()=>{
  $("customBox").style.display=
   $("category").value==="自定义"?"block":"none";
 };
 
+/* 保存文章 */
 $("form").onsubmit=e=>{
  e.preventDefault();
- const category=$("category").value==="自定义"
-  ?$("custom").value.trim():$("category").value;
 
- if(!category){alert("请填写分类名称");return}
+ const category=$("category").value==="自定义"
+  ?$("custom").value.trim()
+  :$("category").value;
+
+ if(!category) {
+  alert("请填写分类名称");
+  return;
+ }
 
  const item={
-  id:editing||String(Date.now()),
+  id:editing||(
+   typeof crypto!=="undefined"&&crypto.randomUUID
+    ?crypto.randomUUID()
+    :String(Date.now())
+  ),
   title:$("title").value.trim(),
   category,
   content:$("content").value.trim()
  };
 
- if(editing){
+ if(editing) {
   data=data.map(a=>a.id===editing?item:a);
- }else{
+ } else {
   data.unshift(item);
  }
 
@@ -240,41 +712,62 @@ $("form").onsubmit=e=>{
  save();
 };
 
+/* 搜索和分类 */
 $("filter").onchange=render;
 $("search").oninput=render;
 
-function exportData(){
+/* 导出 */
+function exportData() {
  const blob=new Blob(
   [JSON.stringify(data,null,2)],
   {type:"application/json"}
  );
+
  const a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
+ const url=URL.createObjectURL(blob);
+
+ a.href=url;
  a.download="药物科普备份.json";
  a.click();
- URL.revokeObjectURL(a.href);
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
+/* 导入 */
 $("file").onchange=async e=>{
  const file=e.target.files[0];
  if(!file)return;
- try{
+
+ try {
   const imported=JSON.parse(await file.text());
+
   if(!Array.isArray(imported)||
-   !imported.every(a=>a.title&&a.category&&
-   typeof a.content==="string"))throw Error();
-  if(confirm("导入会替换当前文章，确定吗？")){
+   !imported.every(a=>
+    a&&typeof a.id==="string"&&
+    typeof a.title==="string"&&
+    typeof a.category==="string"&&
+    typeof a.content==="string"
+   ))throw Error();
+
+  if(confirm("导入会替换当前文章，确定吗？")) {
    data=imported;
    save();
    alert("导入成功");
   }
- }catch{
+ } catch {
   alert("文件格式错误");
  }
+
  e.target.value="";
+};
+
+/* 点击遮罩关闭弹窗 */
+$("modal").onclick=e=>{
+ if(e.target===$("modal"))closeEditor();
 };
 
 render();
 </script>
+
 </body>
 </html>
