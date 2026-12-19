@@ -64,9 +64,8 @@ header {
     background: #fffbe6; border: 1px dashed #f0c000; padding: 2px 6px; border-radius: 3px;
 }
 .arrow {
-    font-size: 16px; color: #999; margin-left: 8px; transition: transform 0.2s;
+    font-size: 18px; color: #999; margin-left: 8px; min-width: 20px; text-align: center;
 }
-.arrow.open { transform: rotate(90deg); }
 .submenu { display: none; background: #fff; }
 .submenu.open { display: block; }
 .submenu-item {
@@ -159,7 +158,7 @@ main { padding: 25px 20px; max-width: 850px; margin: auto; }
     <button class="reset" onclick="resetAll()">恢复默认</button>
 </div>
 <script>
-/* ========== 完整默认目录（根据截图整理） ========== */
+/* ========== 完整默认目录 ========== */
 const defaultMenu = [
     {
         name: "ADHD药物",
@@ -330,7 +329,7 @@ let currentPage = null;
 
 /* ========== 初始化 ========== */
 function loadData() {
-    const saved = localStorage.getItem("drugWiki_menu_v2");
+    const saved = localStorage.getItem("drugWiki_menu_v3");
     menuData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultMenu));
     const savedHome = localStorage.getItem("drugWiki_home");
     if (savedHome) {
@@ -349,14 +348,16 @@ function loadData() {
 function setText(id, t) { const el = document.getElementById(id); if (el) el.textContent = t || ""; }
 function getText(id) { const el = document.getElementById(id); return el ? el.textContent.trim() : ""; }
 
-/* ========== 渲染目录（支持三级） ========== */
+/* ========== 渲染目录 ========== */
 function renderMenu() {
     const list = document.getElementById("menuList");
     list.innerHTML = "";
+
     menuData.forEach((item, index) => {
         // 一级
         const row = document.createElement("div");
         row.className = "menu-item";
+
         const nameSpan = document.createElement("span");
         nameSpan.className = "name";
         nameSpan.textContent = item.name;
@@ -364,18 +365,24 @@ function renderMenu() {
             nameSpan.contentEditable = "true";
             nameSpan.onblur = () => {
                 const n = nameSpan.textContent.trim();
-                if (n) { item.name = n; saveMenu(); } else nameSpan.textContent = item.name;
+                if (n) { item.name = n; saveMenu(); }
+                else nameSpan.textContent = item.name;
             };
         }
+
         const arrow = document.createElement("span");
         arrow.className = "arrow";
-        arrow.textContent = "›";
+        arrow.textContent = "›";          // 默认关闭箭头
+        arrow.dataset.open = "0";
+
         row.appendChild(nameSpan);
         row.appendChild(arrow);
-        row.onclick = (e) => {
+
+        row.onclick = function(e) {
             if (editMode && e.target.classList.contains("name")) return;
-            toggleSub("sub-" + index, arrow);
+            toggleMenu("sub-" + index, arrow);
         };
+
         list.appendChild(row);
 
         // 二级容器
@@ -384,84 +391,108 @@ function renderMenu() {
         sub.id = "sub-" + index;
 
         (item.children || []).forEach((child, cIndex) => {
-            const isGroup = typeof child === "object" && child.children;
+            const isGroup = typeof child === "object" && Array.isArray(child.children);
+
             const childRow = document.createElement("div");
             childRow.className = "submenu-item";
+
             const childName = isGroup ? child.name : child;
             const childSpan = document.createElement("span");
             childSpan.className = "name";
             childSpan.textContent = childName;
+
             if (editMode) {
                 childSpan.contentEditable = "true";
                 childSpan.onblur = () => {
                     const n = childSpan.textContent.trim();
                     if (n) {
-                        if (isGroup) child.name = n; else item.children[cIndex] = n;
+                        if (isGroup) child.name = n;
+                        else item.children[cIndex] = n;
                         saveMenu();
-                    } else childSpan.textContent = childName;
+                    } else {
+                        childSpan.textContent = childName;
+                    }
                 };
             }
+
             childRow.appendChild(childSpan);
+
             if (isGroup) {
+                // 有三级的分组
                 const a2 = document.createElement("span");
                 a2.className = "arrow";
                 a2.textContent = "›";
+                a2.dataset.open = "0";
                 childRow.appendChild(a2);
-                childRow.onclick = (e) => {
+
+                childRow.onclick = function(e) {
                     if (editMode && e.target.classList.contains("name")) return;
                     e.stopPropagation();
-                    toggleSub("subsub-" + index + "-" + cIndex, a2);
+                    toggleMenu("subsub-" + index + "-" + cIndex, a2);
                 };
             } else {
-                childRow.onclick = (e) => {
+                // 普通二级条目，直接进页面
+                childRow.onclick = function(e) {
                     if (editMode && e.target.classList.contains("name")) return;
                     showPage(childName);
                 };
             }
+
             sub.appendChild(childRow);
 
-            // 三级
+            // 三级内容
             if (isGroup) {
                 const subsub = document.createElement("div");
                 subsub.className = "sub-submenu";
                 subsub.id = "subsub-" + index + "-" + cIndex;
+
                 (child.children || []).forEach((leaf, lIndex) => {
                     const leafRow = document.createElement("div");
                     leafRow.className = "sub-submenu-item";
+
                     const leafSpan = document.createElement("span");
                     leafSpan.className = "name";
                     leafSpan.textContent = leaf;
+
                     if (editMode) {
                         leafSpan.contentEditable = "true";
                         leafSpan.onblur = () => {
                             const n = leafSpan.textContent.trim();
-                            if (n) { child.children[lIndex] = n; saveMenu(); }
-                            else leafSpan.textContent = leaf;
+                            if (n) {
+                                child.children[lIndex] = n;
+                                saveMenu();
+                            } else {
+                                leafSpan.textContent = leaf;
+                            }
                         };
                     }
+
                     leafRow.appendChild(leafSpan);
-                    leafRow.onclick = (e) => {
+                    leafRow.onclick = function(e) {
                         if (editMode && e.target.classList.contains("name")) return;
                         showPage(leaf);
                     };
                     subsub.appendChild(leafRow);
                 });
+
                 if (editMode) {
                     const addLeaf = document.createElement("div");
                     addLeaf.className = "add-btn";
                     addLeaf.style.display = "block";
                     addLeaf.style.marginLeft = "40px";
                     addLeaf.textContent = "+ 添加条目";
-                    addLeaf.onclick = (e) => {
+                    addLeaf.onclick = function(e) {
                         e.stopPropagation();
                         const n = prompt("请输入名称：");
                         if (n && n.trim()) {
                             child.children.push(n.trim());
-                            saveMenu(); renderMenu();
+                            saveMenu();
+                            renderMenu();
                         }
                     };
                     subsub.appendChild(addLeaf);
                 }
+
                 sub.appendChild(subsub);
             }
         });
@@ -471,37 +502,46 @@ function renderMenu() {
             addChild.className = "add-btn";
             addChild.style.display = "block";
             addChild.textContent = "+ 添加子分类 / 条目";
-            addChild.onclick = (e) => {
+            addChild.onclick = function(e) {
                 e.stopPropagation();
-                const n = prompt("请输入名称（若要做分组可后续再添加子项）：");
+                const n = prompt("请输入名称：");
                 if (n && n.trim()) {
                     item.children.push(n.trim());
-                    saveMenu(); renderMenu();
+                    saveMenu();
+                    renderMenu();
                 }
             };
             sub.appendChild(addChild);
         }
+
         list.appendChild(sub);
     });
 }
 
-function toggleSub(id, arrowEl) {
+/* 核心：切换展开/折叠，并正确切换箭头 › ↔ ∨ */
+function toggleMenu(id, arrowEl) {
     const el = document.getElementById(id);
     if (!el) return;
+
     const isOpen = el.classList.contains("open");
-    // 同级关闭（可选：注释掉可实现多开）
-    // el.parentElement.querySelectorAll(":scope > .submenu, :scope > .sub-submenu").forEach(s => s.classList.remove("open"));
+
     if (isOpen) {
         el.classList.remove("open");
-        if (arrowEl) arrowEl.classList.remove("open");
+        if (arrowEl) {
+            arrowEl.textContent = "›";
+            arrowEl.dataset.open = "0";
+        }
     } else {
         el.classList.add("open");
-        if (arrowEl) arrowEl.classList.add("open");
+        if (arrowEl) {
+            arrowEl.textContent = "∨";
+            arrowEl.dataset.open = "1";
+        }
     }
 }
 
 function saveMenu() {
-    localStorage.setItem("drugWiki_menu_v2", JSON.stringify(menuData));
+    localStorage.setItem("drugWiki_menu_v3", JSON.stringify(menuData));
 }
 
 /* ========== 编辑模式 ========== */
@@ -510,6 +550,7 @@ function toggleEditMode() {
     const btn = document.getElementById("editToggle");
     const toolbar = document.getElementById("toolbar");
     const addBtn = document.getElementById("addTopBtn");
+
     if (editMode) {
         btn.textContent = "退出编辑";
         btn.classList.add("active");
@@ -526,27 +567,41 @@ function toggleEditMode() {
     }
     renderMenu();
 }
+
 function enableEditing(on) {
-    const sels = ["#siteTitle","#homeTitle","#homeSubtitle","#homeSec1Title","#homeSec1Text",
-        "#homeSec2Title","#homeSec2Text","#homeNotice",".page-title",".page-subtitle",
-        ".section h2",".section p",".article-card h3",".article-card p",".notice"];
-    sels.forEach(sel => document.querySelectorAll(sel).forEach(el => el.contentEditable = on ? "true" : "false"));
+    const sels = [
+        "#siteTitle","#homeTitle","#homeSubtitle","#homeSec1Title","#homeSec1Text",
+        "#homeSec2Title","#homeSec2Text","#homeNotice",
+        ".page-title",".page-subtitle",".section h2",".section p",
+        ".article-card h3",".article-card p",".notice"
+    ];
+    sels.forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+            el.contentEditable = on ? "true" : "false";
+        });
+    });
 }
+
 function addTopCategory() {
     const n = prompt("请输入一级分类名称：");
     if (n && n.trim()) {
         menuData.push({ name: n.trim(), children: [] });
-        saveMenu(); renderMenu();
+        saveMenu();
+        renderMenu();
     }
 }
 
 /* ========== 保存 / 恢复 ========== */
 function saveAll() {
     const homeData = {
-        siteTitle: getText("siteTitle"), title: getText("homeTitle"),
-        subtitle: getText("homeSubtitle"), sec1Title: getText("homeSec1Title"),
-        sec1Text: getText("homeSec1Text"), sec2Title: getText("homeSec2Title"),
-        sec2Text: getText("homeSec2Text"), notice: getText("homeNotice")
+        siteTitle: getText("siteTitle"),
+        title: getText("homeTitle"),
+        subtitle: getText("homeSubtitle"),
+        sec1Title: getText("homeSec1Title"),
+        sec1Text: getText("homeSec1Text"),
+        sec2Title: getText("homeSec2Title"),
+        sec2Text: getText("homeSec2Text"),
+        notice: getText("homeNotice")
     };
     localStorage.setItem("drugWiki_home", JSON.stringify(homeData));
     if (currentPage) {
@@ -555,15 +610,18 @@ function saveAll() {
     saveMenu();
     alert("已保存到本地！");
 }
+
 function resetAll() {
     if (!confirm("确定恢复所有默认内容？本地修改将丢失。")) return;
-    localStorage.removeItem("drugWiki_menu_v2");
+    localStorage.removeItem("drugWiki_menu_v3");
     localStorage.removeItem("drugWiki_home");
-    Object.keys(localStorage).forEach(k => { if (k.startsWith("drugWiki_page_")) localStorage.removeItem(k); });
+    Object.keys(localStorage).forEach(k => {
+        if (k.startsWith("drugWiki_page_")) localStorage.removeItem(k);
+    });
     location.reload();
 }
 
-/* ========== 页面 ========== */
+/* ========== 页面切换 ========== */
 function openMenu() {
     document.getElementById("sidebar").classList.add("open");
     document.getElementById("mask").classList.add("show");
@@ -572,15 +630,18 @@ function closeMenu() {
     document.getElementById("sidebar").classList.remove("open");
     document.getElementById("mask").classList.remove("show");
 }
+
 function showPage(name) {
     closeMenu();
     currentPage = name;
+
     const saved = localStorage.getItem("drugWiki_page_" + name);
     if (saved) {
         document.getElementById("content").innerHTML = saved;
         if (editMode) enableEditing(true);
         return;
     }
+
     document.getElementById("content").innerHTML = `
         <div class="page-title">${escapeHTML(name)}</div>
         <div class="page-subtitle">药物百科 / ${escapeHTML(name)}</div>
@@ -604,15 +665,25 @@ function showPage(name) {
             如发生误服、过量服药或其他紧急情况，请立即联系急救人员或前往急诊。
         </div>
         <div class="section">
-            <button onclick="goHome()" style="border:1px solid #ddd;background:#fff;padding:10px 20px;font-size:14px;color:#444;">返回首页</button>
+            <button onclick="goHome()" style="border:1px solid #ddd;background:#fff;padding:10px 20px;font-size:14px;color:#444;">
+                返回首页
+            </button>
         </div>
     `;
     if (editMode) enableEditing(true);
 }
-function goHome() { currentPage = null; location.reload(); }
-function escapeHTML(str) {
-    return str.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function goHome() {
+    currentPage = null;
+    location.reload();
 }
+
+function escapeHTML(str) {
+    return str.replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+}
+
 loadData();
 </script>
 </body>
