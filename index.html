@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <title>药物百科 - 首页</title>
-
 <style>
 * { box-sizing: border-box; }
-
 body {
     margin: 0;
     background: #ffffff;
@@ -16,7 +14,6 @@ body {
     font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
     font-size: 16px;
 }
-
 header {
     height: 58px;
     display: flex;
@@ -28,220 +25,99 @@ header {
     top: 0;
     z-index: 10;
 }
-
 .menu-button {
-    border: none;
-    background: none;
-    font-size: 25px;
-    color: #333;
-    cursor: pointer;
-    padding: 5px 10px 5px 0;
+    border: none; background: none; font-size: 25px; color: #333;
+    cursor: pointer; padding: 5px 10px 5px 0;
 }
-
-.header-title {
-    font-size: 17px;
-    font-weight: 600;
-    margin-left: 10px;
-    flex: 1;
-}
-
+.header-title { font-size: 17px; font-weight: 600; margin-left: 10px; flex: 1; }
 .edit-toggle {
-    border: 1px solid #ddd;
-    background: #f8f8f8;
-    padding: 6px 12px;
-    font-size: 13px;
-    border-radius: 4px;
-    cursor: pointer;
-    color: #444;
+    border: 1px solid #ddd; background: #f8f8f8; padding: 6px 12px;
+    font-size: 13px; border-radius: 4px; cursor: pointer; color: #444;
 }
-
-.edit-toggle.active {
-    background: #e8f4ff;
-    border-color: #4a90e2;
-    color: #1a5fb4;
-}
-
+.edit-toggle.active { background: #e8f4ff; border-color: #4a90e2; color: #1a5fb4; }
 .mask {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.55);
-    z-index: 20;
-    display: none;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    z-index: 20; display: none;
 }
 .mask.show { display: block; }
-
 .sidebar {
-    position: fixed;
-    top: 0;
-    left: -100%;
-    width: 82%;
-    max-width: 390px;
-    height: 100%;
-    background: #f7f7f7;
-    z-index: 30;
-    overflow-y: auto;
+    position: fixed; top: 0; left: -100%; width: 82%; max-width: 390px;
+    height: 100%; background: #f7f7f7; z-index: 30; overflow-y: auto;
     transition: left 0.22s ease;
 }
 .sidebar.open { left: 0; }
-
 .sidebar-header {
-    height: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    border-bottom: 1px solid #e3e3e3;
-    background: #f7f7f7;
+    height: 55px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; border-bottom: 1px solid #e3e3e3; background: #f7f7f7;
 }
 .sidebar-header span { font-size: 17px; font-weight: 600; }
-
-.close-button {
-    border: none;
-    background: none;
-    font-size: 27px;
-    color: #444;
-    cursor: pointer;
-}
-
-.menu-list { padding: 0 0 20px; }
-
+.close-button { border: none; background: none; font-size: 27px; color: #444; cursor: pointer; }
+.menu-list { padding: 0 0 30px; }
 .menu-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 25px;
-    border-bottom: 1px solid #e5e5e5;
-    cursor: pointer;
-    color: #333;
-    font-size: 16px;
-    font-weight: 600;
-    background: #f7f7f7;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; border-bottom: 1px solid #e5e5e5; cursor: pointer;
+    color: #333; font-size: 16px; font-weight: 600; background: #f7f7f7;
 }
 .menu-item:active { background: #eee; }
-
-.menu-item .name {
-    flex: 1;
-    outline: none;
-}
+.menu-item .name { flex: 1; outline: none; }
 .menu-item .name[contenteditable="true"] {
-    background: #fffbe6;
-    border: 1px dashed #f0c000;
-    padding: 2px 6px;
-    border-radius: 3px;
+    background: #fffbe6; border: 1px dashed #f0c000; padding: 2px 6px; border-radius: 3px;
 }
-
 .arrow {
-    font-size: 18px;
-    color: #999;
-    font-weight: 300;
-    margin-left: 10px;
-    transition: transform 0.2s;
+    font-size: 16px; color: #999; margin-left: 8px; transition: transform 0.2s;
 }
 .arrow.open { transform: rotate(90deg); }
-
-/* 子菜单 */
-.submenu {
-    display: none;
-    background: #fff;
-}
+.submenu { display: none; background: #fff; }
 .submenu.open { display: block; }
-
 .submenu-item {
-    padding: 12px 25px 12px 40px;
-    border-bottom: 1px solid #f0f0f0;
-    font-size: 15px;
-    color: #555;
-    cursor: pointer;
-    font-weight: 400;
+    padding: 12px 20px 12px 36px; border-bottom: 1px solid #f0f0f0;
+    font-size: 15px; color: #555; cursor: pointer; font-weight: 400;
+    display: flex; align-items: center; justify-content: space-between;
 }
 .submenu-item:active { background: #f5f5f5; }
-.submenu-item .name {
-    outline: none;
-}
+.submenu-item .name { flex: 1; outline: none; }
 .submenu-item .name[contenteditable="true"] {
-    background: #fffbe6;
-    border: 1px dashed #f0c000;
-    padding: 2px 4px;
-    border-radius: 3px;
+    background: #fffbe6; border: 1px dashed #f0c000; padding: 2px 4px; border-radius: 3px;
 }
-
-.add-category, .add-sub {
-    margin: 12px 25px;
-    padding: 10px;
-    border: 1px dashed #aaa;
-    text-align: center;
-    color: #666;
-    cursor: pointer;
-    border-radius: 4px;
-    font-size: 14px;
-    display: none;
+.sub-submenu { display: none; background: #fafafa; }
+.sub-submenu.open { display: block; }
+.sub-submenu-item {
+    padding: 11px 20px 11px 52px; border-bottom: 1px solid #f0f0f0;
+    font-size: 14px; color: #666; cursor: pointer;
 }
-.add-category:hover, .add-sub:hover { background: #eee; }
-
-main {
-    padding: 25px 20px;
-    max-width: 850px;
-    margin: auto;
+.sub-submenu-item:active { background: #f0f0f0; }
+.add-btn {
+    margin: 10px 20px; padding: 8px; border: 1px dashed #aaa; text-align: center;
+    color: #666; cursor: pointer; border-radius: 4px; font-size: 13px; display: none;
 }
-
+.add-btn:hover { background: #eee; }
+main { padding: 25px 20px; max-width: 850px; margin: auto; }
 .page-title { font-size: 23px; font-weight: 600; margin-bottom: 12px; outline: none; }
 .page-subtitle { font-size: 14px; color: #888; margin-bottom: 25px; outline: none; }
-
-.section {
-    margin-top: 25px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #e5e5e5;
-}
+.section { margin-top: 25px; padding-bottom: 20px; border-bottom: 1px solid #e5e5e5; }
 .section h2 { font-size: 18px; font-weight: 600; margin-bottom: 13px; outline: none; }
 .section p { font-size: 15px; line-height: 1.9; color: #555; margin: 8px 0; outline: none; }
-
-.article-card {
-    border: 1px solid #e5e5e5;
-    padding: 16px;
-    margin: 12px 0;
-    background: #fff;
-}
+.article-card { border: 1px solid #e5e5e5; padding: 16px; margin: 12px 0; background: #fff; }
 .article-card h3 { font-size: 16px; margin: 0 0 8px; outline: none; }
 .article-card p { font-size: 14px; color: #888; margin: 0; line-height: 1.7; outline: none; }
-
 .notice {
-    background: #f4f4f4;
-    padding: 14px;
-    margin-top: 20px;
-    font-size: 14px;
-    line-height: 1.8;
-    color: #555;
-    outline: none;
+    background: #f4f4f4; padding: 14px; margin-top: 20px;
+    font-size: 14px; line-height: 1.8; color: #555; outline: none;
 }
-
 [contenteditable="true"] {
-    background: #fffbe6 !important;
-    border: 1px dashed #f0c000 !important;
-    border-radius: 3px;
+    background: #fffbe6 !important; border: 1px dashed #f0c000 !important; border-radius: 3px;
 }
-
 .toolbar {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    display: none;
-    gap: 8px;
-    z-index: 50;
+    position: fixed; bottom: 20px; right: 20px; display: none; gap: 8px; z-index: 50;
 }
 .toolbar.show { display: flex; }
 .toolbar button {
-    border: none;
-    background: #333;
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 6px;
-    font-size: 14px;
-    cursor: pointer;
+    border: none; background: #333; color: #fff; padding: 10px 16px;
+    border-radius: 6px; font-size: 14px; cursor: pointer;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 .toolbar button.save { background: #2e7d32; }
 .toolbar button.reset { background: #c62828; }
-
 @media (max-width: 480px) {
     .sidebar { width: 82%; }
     main { padding: 22px 18px; }
@@ -249,53 +125,55 @@ main {
 </style>
 </head>
 <body>
-
 <header>
     <button class="menu-button" onclick="openMenu()">☰</button>
     <div class="header-title" id="siteTitle">药物百科</div>
     <button class="edit-toggle" id="editToggle" onclick="toggleEditMode()">编辑模式</button>
 </header>
-
 <div class="mask" id="mask" onclick="closeMenu()"></div>
-
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
         <span>网站目录</span>
         <button class="close-button" onclick="closeMenu()">×</button>
     </div>
     <div class="menu-list" id="menuList"></div>
-    <div class="add-category" id="addCategoryBtn" onclick="addCategory()">+ 添加一级分类</div>
+    <div class="add-btn" id="addTopBtn" onclick="addTopCategory()">+ 添加一级分类</div>
 </aside>
-
 <main id="content">
     <div class="page-title" id="homeTitle">药物百科</div>
     <div class="page-subtitle" id="homeSubtitle">药物知识 · 分类索引 · 科普资料</div>
-
     <div class="section">
         <h2 id="homeSec1Title">欢迎来到药物百科</h2>
         <p id="homeSec1Text">本网站用于整理药物相关的基础知识、分类信息及医学科普资料。</p>
     </div>
-
     <div class="section">
         <h2 id="homeSec2Title">网站内容</h2>
         <p id="homeSec2Text">通过左上角目录，可以浏览不同类别的药物知识和相关科普文章。</p>
     </div>
-
     <div class="notice" id="homeNotice">
         注意：本站内容仅供医学知识学习和科普参考，不代替医生诊断、处方或专业医疗建议。
     </div>
 </main>
-
 <div class="toolbar" id="toolbar">
     <button class="save" onclick="saveAll()">保存全部</button>
     <button class="reset" onclick="resetAll()">恢复默认</button>
 </div>
-
 <script>
-/* ==================== 默认数据结构（支持多级） ==================== */
+/* ========== 完整默认目录（根据截图整理） ========== */
 const defaultMenu = [
-    { name: "ADHD药物", children: [] },
-    { name: "Z药物", children: [] },
+    {
+        name: "ADHD药物",
+        children: [
+            "Adderall", "IPPH", "Vyvanse", "吡拉西坦", "哌甲酯",
+            "托莫西汀", "莫达非尼", "达索曲林", "长春西汀"
+        ]
+    },
+    {
+        name: "Z药物",
+        children: [
+            "佐匹克隆", "印地普隆", "唑吡坦（Zolpidem）", "扎来普隆"
+        ]
+    },
     {
         name: "od药物",
         children: [
@@ -313,27 +191,147 @@ const defaultMenu = [
             "金刚烷胺（OD药物）"
         ]
     },
-    { name: "其他", children: [] },
-    { name: "其他物质", children: [] },
-    { name: "其他药物", children: [] },
-    { name: "化工索引", children: [] },
-    { name: "服药自杀后悔急救方式", children: [] },
-    { name: "消炎药", children: [] },
-    { name: "清醒梦", children: [] },
-    { name: "苯二氮卓类", children: [] },
-    { name: "药物大类介绍", children: [] },
-    { name: "镇吐药", children: [] }
+    {
+        name: "其他",
+        children: [
+            "《主播女孩重度依赖》",
+            "反制药物成瘾",
+            "受体蛋白（药物相关核心知识）",
+            "幻觉简述",
+            "肾上腺素受体及激活/抑制机制",
+            "血清素综合症",
+            "西格玛高原"
+        ]
+    },
+    {
+        name: "其他物质",
+        children: [
+            "1,4-丁二醇", "3-羟基芬纳西泮", "一氧化二氮", "亚硝酸叔丁酯",
+            "依托咪酯", "双氢麦角毒碱", "噻加宾", "大麻二酚", "甲溴喹酮",
+            "维加巴特林", "肉豆蔻醚", "苏糖酸镁", "茶氨酸", "鸦片", "麦角酸二乙酰胺"
+        ]
+    },
+    {
+        name: "其他药物",
+        children: [
+            "丙戊酸", "二甲双胍", "利培酮", "利多卡因", "卡马西平", "喷托维林",
+            "喹硫平", "地芬尼多", "地芬诺酯", "多巴丝肼", "奈福泮", "奥卡西平",
+            "奥氮平", "异丙嗪", "愈创甘油醚", "托吡酯", "曲马多", "氨磺必利",
+            "氯胺酮", "洛哌丁胺", "溴隐亭", "白兔 EVE", "芬太尼", "苯海拉明",
+            "苯海素", "茶苯海明", "莱博雷生", "阿戈美拉汀", "阿立哌唑", "高乌甲素"
+        ]
+    },
+    {
+        name: "化工索引",
+        children: [
+            {
+                name: "GABA类",
+                children: [
+                    "加波沙朵（Gaboxadol）- GABA类化合物科普",
+                    "卡立普多（Carisoprodol）- 肌肉松弛剂科普"
+                ]
+            },
+            {
+                name: "仙人掌类",
+                children: [
+                    "4-O-去甲基麦司卡林 - 苯乙胺类生物碱科普",
+                    "乙基麦司卡林（Escaline）- 合成迷幻物质科普",
+                    "异丙斯卡林（Isoproscaline）- 苯乙胺类化合物科普",
+                    "普鲁斯卡林（普罗司卡林）- 致幻药物科普"
+                ]
+            },
+            {
+                name: "兴奋剂类",
+                children: [
+                    "1-(噻吩-3-基)丙-2-胺",
+                    "1-胡椒基哌嗪（MDBZP）",
+                    "2-AT（1,2,3,4-四氢萘-2-胺）",
+                    "2-二苯甲基吡咯烷（Desoxy-D2PM）",
+                    "5-甲氧基亚甲酮",
+                    "D2PM（二苯基脯氨醇）",
+                    "N-乙基-1-(4-甲氧基苯基)丙-2-胺（PMEA）",
+                    "N-乙基戊酮（NEP）",
+                    "二甲卡因",
+                    "噻奈普汀",
+                    "硫代丙胺"
+                ]
+            },
+            {
+                name: "哌嗪类",
+                children: [
+                    "1-(3-甲基苯甲基)哌嗪（3-Me-BZP）"
+                ]
+            },
+            {
+                name: "色胺类",
+                children: [
+                    "4-AcO-MET",
+                    "4-AcO-MiPT",
+                    "4-HO-DET",
+                    "N,N-二丙基色胺",
+                    "N-异丙基色胺",
+                    "α,N,N-三甲基色胺"
+                ]
+            }
+        ]
+    },
+    {
+        name: "服药自杀后悔急救方式",
+        children: [
+            "对乙酰氨基酚",
+            "药物滥用所致幻觉的反制策略",
+            "药物滥用导致心率过速的应对方案",
+            "癫痫",
+            "苯二氮卓",
+            "血清素综合征的反制策略",
+            "阿片",
+            "药物滥用导致急性高血压的应对方案"
+        ]
+    },
+    {
+        name: "消炎药",
+        children: ["头孢类抗生素", "甲硝唑"]
+    },
+    {
+        name: "清醒梦",
+        children: [
+            "利伐斯的明", "加兰他敏", "多奈哌齐", "梦的解释", "石杉碱甲"
+        ]
+    },
+    {
+        name: "苯二氮卓类",
+        children: [
+            "三唑仑", "劳拉西泮", "咪达唑仑", "地西泮", "奥沙西泮",
+            "氯巴占", "氯氮卓", "氯硝西泮", "艾司唑仑", "阿普唑仑"
+        ]
+    },
+    {
+        name: "药物大类介绍",
+        children: [
+            "复方药物",
+            "抗抑郁潜力的NMDA拮抗剂",
+            "胆碱酯酶抑制剂",
+            "苯二氮卓类药物（药物大类介绍）",
+            "茶碱类药物",
+            "血清素再摄取抑制剂",
+            "酶抑制剂（药物大类介绍）",
+            "阿片类药物"
+        ]
+    },
+    {
+        name: "镇吐药",
+        children: ["多潘立酮", "昂丹司琼", "甲氧氯普胺"]
+    }
 ];
 
 let menuData = [];
 let editMode = false;
-let currentPage = null; // null = 首页
+let currentPage = null;
 
-/* ==================== 初始化 ==================== */
+/* ========== 初始化 ========== */
 function loadData() {
-    const saved = localStorage.getItem("drugWiki_menu");
+    const saved = localStorage.getItem("drugWiki_menu_v2");
     menuData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultMenu));
-
     const savedHome = localStorage.getItem("drugWiki_home");
     if (savedHome) {
         const d = JSON.parse(savedHome);
@@ -348,137 +346,170 @@ function loadData() {
     }
     renderMenu();
 }
+function setText(id, t) { const el = document.getElementById(id); if (el) el.textContent = t || ""; }
+function getText(id) { const el = document.getElementById(id); return el ? el.textContent.trim() : ""; }
 
-function setText(id, t) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = t || "";
-}
-function getText(id) {
-    const el = document.getElementById(id);
-    return el ? el.textContent.trim() : "";
-}
-
-/* ==================== 渲染目录（支持展开） ==================== */
+/* ========== 渲染目录（支持三级） ========== */
 function renderMenu() {
     const list = document.getElementById("menuList");
     list.innerHTML = "";
-
     menuData.forEach((item, index) => {
         // 一级
         const row = document.createElement("div");
         row.className = "menu-item";
-
         const nameSpan = document.createElement("span");
         nameSpan.className = "name";
         nameSpan.textContent = item.name;
         if (editMode) {
             nameSpan.contentEditable = "true";
-            nameSpan.addEventListener("blur", () => {
-                const newName = nameSpan.textContent.trim();
-                if (newName) {
-                    item.name = newName;
-                    saveMenu();
-                } else {
-                    nameSpan.textContent = item.name;
-                }
-            });
+            nameSpan.onblur = () => {
+                const n = nameSpan.textContent.trim();
+                if (n) { item.name = n; saveMenu(); } else nameSpan.textContent = item.name;
+            };
         }
-
         const arrow = document.createElement("span");
         arrow.className = "arrow";
-        arrow.textContent = item.children && item.children.length ? "›" : "›";
-
+        arrow.textContent = "›";
         row.appendChild(nameSpan);
         row.appendChild(arrow);
-
-        // 点击一级：有子项就展开/折叠，没有就跳转
-        row.onclick = function(e) {
-            if (editMode && e.target.classList.contains("name")) return; // 编辑时不触发
-            if (item.children && item.children.length > 0) {
-                const sub = document.getElementById("sub-" + index);
-                const isOpen = sub.classList.contains("open");
-                // 先关掉所有
-                document.querySelectorAll(".submenu").forEach(s => s.classList.remove("open"));
-                document.querySelectorAll(".arrow").forEach(a => a.classList.remove("open"));
-                if (!isOpen) {
-                    sub.classList.add("open");
-                    arrow.classList.add("open");
-                }
-            } else {
-                showPage(item.name);
-            }
+        row.onclick = (e) => {
+            if (editMode && e.target.classList.contains("name")) return;
+            toggleSub("sub-" + index, arrow);
         };
-
         list.appendChild(row);
 
-        // 子菜单
-        if (item.children && item.children.length > 0) {
-            const sub = document.createElement("div");
-            sub.className = "submenu";
-            sub.id = "sub-" + index;
+        // 二级容器
+        const sub = document.createElement("div");
+        sub.className = "submenu";
+        sub.id = "sub-" + index;
 
-            item.children.forEach((childName, cIndex) => {
-                const childRow = document.createElement("div");
-                childRow.className = "submenu-item";
-
-                const childSpan = document.createElement("span");
-                childSpan.className = "name";
-                childSpan.textContent = childName;
-                if (editMode) {
-                    childSpan.contentEditable = "true";
-                    childSpan.addEventListener("blur", () => {
-                        const n = childSpan.textContent.trim();
-                        if (n) {
-                            item.children[cIndex] = n;
-                            saveMenu();
-                        } else {
-                            childSpan.textContent = childName;
-                        }
-                    });
-                }
-
-                childRow.appendChild(childSpan);
-                childRow.onclick = function(e) {
+        (item.children || []).forEach((child, cIndex) => {
+            const isGroup = typeof child === "object" && child.children;
+            const childRow = document.createElement("div");
+            childRow.className = "submenu-item";
+            const childName = isGroup ? child.name : child;
+            const childSpan = document.createElement("span");
+            childSpan.className = "name";
+            childSpan.textContent = childName;
+            if (editMode) {
+                childSpan.contentEditable = "true";
+                childSpan.onblur = () => {
+                    const n = childSpan.textContent.trim();
+                    if (n) {
+                        if (isGroup) child.name = n; else item.children[cIndex] = n;
+                        saveMenu();
+                    } else childSpan.textContent = childName;
+                };
+            }
+            childRow.appendChild(childSpan);
+            if (isGroup) {
+                const a2 = document.createElement("span");
+                a2.className = "arrow";
+                a2.textContent = "›";
+                childRow.appendChild(a2);
+                childRow.onclick = (e) => {
+                    if (editMode && e.target.classList.contains("name")) return;
+                    e.stopPropagation();
+                    toggleSub("subsub-" + index + "-" + cIndex, a2);
+                };
+            } else {
+                childRow.onclick = (e) => {
                     if (editMode && e.target.classList.contains("name")) return;
                     showPage(childName);
                 };
-                sub.appendChild(childRow);
-            });
-
-            // 编辑模式下添加子项按钮
-            if (editMode) {
-                const addSubBtn = document.createElement("div");
-                addSubBtn.className = "add-sub";
-                addSubBtn.style.display = "block";
-                addSubBtn.textContent = "+ 添加子分类";
-                addSubBtn.onclick = function(e) {
-                    e.stopPropagation();
-                    const name = prompt("请输入子分类名称：");
-                    if (name && name.trim()) {
-                        item.children.push(name.trim());
-                        saveMenu();
-                        renderMenu();
-                    }
-                };
-                sub.appendChild(addSubBtn);
             }
+            sub.appendChild(childRow);
 
-            list.appendChild(sub);
+            // 三级
+            if (isGroup) {
+                const subsub = document.createElement("div");
+                subsub.className = "sub-submenu";
+                subsub.id = "subsub-" + index + "-" + cIndex;
+                (child.children || []).forEach((leaf, lIndex) => {
+                    const leafRow = document.createElement("div");
+                    leafRow.className = "sub-submenu-item";
+                    const leafSpan = document.createElement("span");
+                    leafSpan.className = "name";
+                    leafSpan.textContent = leaf;
+                    if (editMode) {
+                        leafSpan.contentEditable = "true";
+                        leafSpan.onblur = () => {
+                            const n = leafSpan.textContent.trim();
+                            if (n) { child.children[lIndex] = n; saveMenu(); }
+                            else leafSpan.textContent = leaf;
+                        };
+                    }
+                    leafRow.appendChild(leafSpan);
+                    leafRow.onclick = (e) => {
+                        if (editMode && e.target.classList.contains("name")) return;
+                        showPage(leaf);
+                    };
+                    subsub.appendChild(leafRow);
+                });
+                if (editMode) {
+                    const addLeaf = document.createElement("div");
+                    addLeaf.className = "add-btn";
+                    addLeaf.style.display = "block";
+                    addLeaf.style.marginLeft = "40px";
+                    addLeaf.textContent = "+ 添加条目";
+                    addLeaf.onclick = (e) => {
+                        e.stopPropagation();
+                        const n = prompt("请输入名称：");
+                        if (n && n.trim()) {
+                            child.children.push(n.trim());
+                            saveMenu(); renderMenu();
+                        }
+                    };
+                    subsub.appendChild(addLeaf);
+                }
+                sub.appendChild(subsub);
+            }
+        });
+
+        if (editMode) {
+            const addChild = document.createElement("div");
+            addChild.className = "add-btn";
+            addChild.style.display = "block";
+            addChild.textContent = "+ 添加子分类 / 条目";
+            addChild.onclick = (e) => {
+                e.stopPropagation();
+                const n = prompt("请输入名称（若要做分组可后续再添加子项）：");
+                if (n && n.trim()) {
+                    item.children.push(n.trim());
+                    saveMenu(); renderMenu();
+                }
+            };
+            sub.appendChild(addChild);
         }
+        list.appendChild(sub);
     });
 }
 
-function saveMenu() {
-    localStorage.setItem("drugWiki_menu", JSON.stringify(menuData));
+function toggleSub(id, arrowEl) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const isOpen = el.classList.contains("open");
+    // 同级关闭（可选：注释掉可实现多开）
+    // el.parentElement.querySelectorAll(":scope > .submenu, :scope > .sub-submenu").forEach(s => s.classList.remove("open"));
+    if (isOpen) {
+        el.classList.remove("open");
+        if (arrowEl) arrowEl.classList.remove("open");
+    } else {
+        el.classList.add("open");
+        if (arrowEl) arrowEl.classList.add("open");
+    }
 }
 
-/* ==================== 编辑模式 ==================== */
+function saveMenu() {
+    localStorage.setItem("drugWiki_menu_v2", JSON.stringify(menuData));
+}
+
+/* ========== 编辑模式 ========== */
 function toggleEditMode() {
     editMode = !editMode;
     const btn = document.getElementById("editToggle");
     const toolbar = document.getElementById("toolbar");
-    const addBtn = document.getElementById("addCategoryBtn");
-
+    const addBtn = document.getElementById("addTopBtn");
     if (editMode) {
         btn.textContent = "退出编辑";
         btn.classList.add("active");
@@ -495,59 +526,44 @@ function toggleEditMode() {
     }
     renderMenu();
 }
-
 function enableEditing(on) {
-    const sels = [
-        "#siteTitle", "#homeTitle", "#homeSubtitle",
-        "#homeSec1Title", "#homeSec1Text",
-        "#homeSec2Title", "#homeSec2Text", "#homeNotice",
-        ".page-title", ".page-subtitle", ".section h2", ".section p",
-        ".article-card h3", ".article-card p", ".notice"
-    ];
-    sels.forEach(sel => {
-        document.querySelectorAll(sel).forEach(el => {
-            el.contentEditable = on ? "true" : "false";
-        });
-    });
+    const sels = ["#siteTitle","#homeTitle","#homeSubtitle","#homeSec1Title","#homeSec1Text",
+        "#homeSec2Title","#homeSec2Text","#homeNotice",".page-title",".page-subtitle",
+        ".section h2",".section p",".article-card h3",".article-card p",".notice"];
+    sels.forEach(sel => document.querySelectorAll(sel).forEach(el => el.contentEditable = on ? "true" : "false"));
 }
-
-function addCategory() {
-    const name = prompt("请输入一级分类名称：");
-    if (name && name.trim()) {
-        menuData.push({ name: name.trim(), children: [] });
-        saveMenu();
-        renderMenu();
+function addTopCategory() {
+    const n = prompt("请输入一级分类名称：");
+    if (n && n.trim()) {
+        menuData.push({ name: n.trim(), children: [] });
+        saveMenu(); renderMenu();
     }
 }
 
-/* ==================== 保存 / 恢复 ==================== */
+/* ========== 保存 / 恢复 ========== */
 function saveAll() {
     const homeData = {
-        siteTitle: getText("siteTitle"),
-        title: getText("homeTitle"),
-        subtitle: getText("homeSubtitle"),
-        sec1Title: getText("homeSec1Title"),
-        sec1Text: getText("homeSec1Text"),
-        sec2Title: getText("homeSec2Title"),
-        sec2Text: getText("homeSec2Text"),
-        notice: getText("homeNotice")
+        siteTitle: getText("siteTitle"), title: getText("homeTitle"),
+        subtitle: getText("homeSubtitle"), sec1Title: getText("homeSec1Title"),
+        sec1Text: getText("homeSec1Text"), sec2Title: getText("homeSec2Title"),
+        sec2Text: getText("homeSec2Text"), notice: getText("homeNotice")
     };
     localStorage.setItem("drugWiki_home", JSON.stringify(homeData));
-
     if (currentPage) {
         localStorage.setItem("drugWiki_page_" + currentPage, document.getElementById("content").innerHTML);
     }
     saveMenu();
     alert("已保存到本地！");
 }
-
 function resetAll() {
     if (!confirm("确定恢复所有默认内容？本地修改将丢失。")) return;
-    localStorage.clear();
+    localStorage.removeItem("drugWiki_menu_v2");
+    localStorage.removeItem("drugWiki_home");
+    Object.keys(localStorage).forEach(k => { if (k.startsWith("drugWiki_page_")) localStorage.removeItem(k); });
     location.reload();
 }
 
-/* ==================== 页面切换 ==================== */
+/* ========== 页面 ========== */
 function openMenu() {
     document.getElementById("sidebar").classList.add("open");
     document.getElementById("mask").classList.add("show");
@@ -556,28 +572,22 @@ function closeMenu() {
     document.getElementById("sidebar").classList.remove("open");
     document.getElementById("mask").classList.remove("show");
 }
-
 function showPage(name) {
     closeMenu();
     currentPage = name;
-
     const saved = localStorage.getItem("drugWiki_page_" + name);
     if (saved) {
         document.getElementById("content").innerHTML = saved;
         if (editMode) enableEditing(true);
         return;
     }
-
-    // 默认页面模板
     document.getElementById("content").innerHTML = `
         <div class="page-title">${escapeHTML(name)}</div>
         <div class="page-subtitle">药物百科 / ${escapeHTML(name)}</div>
-
         <div class="section">
             <h2>分类介绍</h2>
             <p>这里用于整理「${escapeHTML(name)}」相关的基础知识、分类资料和医学科普内容。</p>
         </div>
-
         <div class="section">
             <h2>相关资料</h2>
             <div class="article-card">
@@ -589,33 +599,20 @@ function showPage(name) {
                 <p>这里可以放置相关医学知识与参考资料。</p>
             </div>
         </div>
-
         <div class="notice">
             本站内容仅供医学知识学习和科普参考，不代替医生诊断、处方或专业医疗建议。
             如发生误服、过量服药或其他紧急情况，请立即联系急救人员或前往急诊。
         </div>
-
         <div class="section">
-            <button onclick="goHome()" style="border:1px solid #ddd;background:#fff;padding:10px 20px;font-size:14px;color:#444;">
-                返回首页
-            </button>
+            <button onclick="goHome()" style="border:1px solid #ddd;background:#fff;padding:10px 20px;font-size:14px;color:#444;">返回首页</button>
         </div>
     `;
     if (editMode) enableEditing(true);
 }
-
-function goHome() {
-    currentPage = null;
-    location.reload();
-}
-
+function goHome() { currentPage = null; location.reload(); }
 function escapeHTML(str) {
-    return str.replace(/[&<>"']/g, c => ({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    }[c]));
+    return str.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-/* 启动 */
 loadData();
 </script>
 </body>
