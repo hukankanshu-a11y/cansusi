@@ -2,373 +2,621 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<title>药物科普实验室</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>药物百科 - 首页</title>
+
 <style>
-*{box-sizing:border-box}
-:root{
- --bg:#0b1220;--text:#edf3ff;--muted:#9eacc5;
- --glass:rgba(255,255,255,.09);--border:rgba(255,255,255,.15);
- --accent:#72a7ff;--shadow:0 20px 70px rgba(0,0,0,.3);
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #333333;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    font-size: 16px;
 }
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Microsoft YaHei",sans-serif;min-height:100vh;transition:background .35s,color .35s;overflow-x:hidden;background-image:radial-gradient(ellipse at 15% 10%,rgba(55,120,255,.13),transparent 40%),radial-gradient(ellipse at 85% 70%,rgba(150,70,255,.12),transparent 40%);background-attachment:fixed}
-body.light{--bg:#edf2fa;--text:#17243a;--muted:#68758a;--glass:rgba(255,255,255,.65);--border:rgba(255,255,255,.8);--accent:#3979df;--shadow:0 20px 70px rgba(30,50,90,.12);background-image:radial-gradient(ellipse at 15% 10%,rgba(55,120,255,.10),transparent 40%),radial-gradient(ellipse at 85% 70%,rgba(150,70,255,.08),transparent 40%)}
-button,input,textarea,select{font:inherit}
-button{border:1px solid var(--border);background:var(--glass);color:var(--text);padding:10px 16px;border-radius:12px;cursor:pointer;transition:all .25s ease}
-button:hover{transform:translateY(-2px);border-color:var(--accent)}
-button:active{transform:scale(.97)}
-input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--glass);color:var(--text);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(90,145,255,.13)}
-select option{background:#182338;color:white}
-textarea{min-height:180px;resize:vertical;line-height:1.8}
-.orb{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none;z-index:-1;animation:float 12s infinite alternate ease-in-out}
-.orb.one{background:#347cff;top:-80px;left:-70px}
-.orb.two{background:#a34dff;right:-80px;top:35%;animation-delay:-4s}
-.orb.three{background:#00c9c0;bottom:-120px;left:25%;animation-delay:-7s}
-@keyframes float{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.25)}}
-.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:var(--shadow);transition:background .3s,border-color .3s,box-shadow .3s}
-header{position:sticky;top:0;z-index:20;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 8px 35px rgba(0,0,0,.12)}
-.logo{font-size:20px;font-weight:bold;letter-spacing:1px;background:linear-gradient(90deg,#78b5ff,#c19aff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.header-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.category-trigger{display:flex;align-items:center;gap:12px}
-.arrow{transition:.3s}
-.category-trigger.active .arrow{transform:rotate(180deg)}
-main{width:min(1100px,90%);margin:auto;padding:35px 0 70px}
-.hero{padding:38px;border-radius:24px;margin-bottom:25px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(80,140,255,.13),rgba(160,90,255,.08)),var(--glass)}
-.hero:hover{transform:translateY(-3px)}
-.hero h1{font-size:clamp(27px,5vw,43px);margin:0 0 15px;letter-spacing:1px;line-height:1.45}
-.hero p{color:var(--muted);line-height:1.9;margin:0;white-space:pre-line}
-.notice{margin-top:20px;padding:12px 15px;border-left:3px solid var(--accent);background:var(--glass);border-radius:8px;color:var(--muted);font-size:13px}
-.toolbar{display:flex;gap:12px;margin-bottom:22px;flex-wrap:wrap}
-.toolbar input{flex:1;min-width:180px}
-.primary{background:linear-gradient(135deg,#5595ff,#8765ef);color:white;border-color:transparent;box-shadow:0 5px 20px rgba(80,130,255,.2)}
-.articles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:17px}
-.article-card{padding:22px;border-radius:19px;min-width:0;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
-.article-card:before{content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-20deg);transition:.7s;pointer-events:none}
-.article-card:hover:before{left:140%}
-.article-card:hover{transform:translateY(-7px) scale(1.01);border-color:var(--accent);box-shadow:0 20px 50px rgba(50,120,255,.15)}
-.tag{display:inline-block;padding:5px 11px;border-radius:20px;background:rgba(100,150,255,.17);color:var(--accent);font-size:12px;margin-bottom:12px;border:1px solid rgba(110,155,255,.18)}
-.article-card h3{margin:0 0 12px;font-size:19px;overflow-wrap:anywhere}
-.content{color:var(--muted);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.article-preview{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
-.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.card-actions button{font-size:13px;padding:8px 12px}
-.empty{text-align:center;padding:55px 15px;color:var(--muted);grid-column:1/-1;border-radius:20px}
-.category-overlay,.modal-overlay,.read-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s;z-index:200}
-.category-overlay.show,.modal-overlay.show,.read-overlay.show{opacity:1;visibility:visible}
-.category-panel{width:min(520px,100%);border-radius:25px;padding:25px;transform:translateY(25px) scale(.96);transition:.35s;position:relative;overflow:hidden}
-.category-overlay.show .category-panel{transform:translateY(0) scale(1)}
-.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
-.panel-header h2{margin:0;font-size:21px}
-.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.category-item{padding:17px 12px;text-align:left;border-radius:15px;background:var(--glass);border:1px solid var(--border)}
-.category-item.active{background:rgba(90,145,255,.25);border-color:var(--accent)}
-.category-item span{display:block;font-size:14px;font-weight:bold}
-.category-item small{display:block;color:var(--muted);margin-top:6px;font-size:11px}
-.modal-overlay{z-index:250}
-.modal{width:min(600px,100%);max-height:90vh;overflow:auto;border-radius:23px;padding:25px;transform:translateY(20px);transition:.3s}
-.modal-overlay.show .modal{transform:translateY(0)}
-.modal h2{margin-top:0}
-.form-group{margin-bottom:17px}
-.form-group label{display:block;margin-bottom:8px;font-size:14px;color:var(--muted)}
-.form-actions{display:flex;justify-content:flex-end;gap:10px}
-.read-overlay{z-index:300}
-.read-panel{width:min(850px,100%);max-height:90vh;border-radius:25px;padding:25px;display:flex;flex-direction:column;transform:translateY(25px) scale(.97);transition:.35s}
-.read-overlay.show .read-panel{transform:translateY(0) scale(1)}
-.read-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
-.read-header h2{margin:0;font-size:25px;overflow-wrap:anywhere}
-.read-divider{height:1px;background:var(--border);margin:18px 0;flex-shrink:0}
-.read-content{overflow-y:auto;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);padding:5px 3px 20px;min-height:100px}
-.read-footer{border-top:1px solid var(--border);padding-top:15px;display:flex;justify-content:flex-end;flex-shrink:0}
-.cyber-toggle{color:#00ffe5;border-color:rgba(0,255,230,.4)}
-/* 赛博朋克主题 */
-body.cyberpunk{
- --bg:#070510;--text:#f4f0ff;--muted:#a9a0c9;
- --glass:rgba(16,12,35,.82);--border:rgba(0,255,240,.3);
- --accent:#00ffe5;
- --shadow:0 0 25px rgba(0,255,230,.09),0 0 55px rgba(255,0,170,.06);
- background-color:#070510;
- background-image:linear-gradient(rgba(0,255,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,230,.035) 1px,transparent 1px),radial-gradient(circle at 15% 20%,rgba(0,255,230,.15),transparent 35%),radial-gradient(circle at 85% 65%,rgba(255,0,170,.14),transparent 40%);
- background-size:35px 35px,35px 35px,auto,auto;background-attachment:fixed
+
+header {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    padding: 0 17px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
-body.cyberpunk .logo{background:linear-gradient(90deg,#00ffe5,#ff36c7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(0,255,230,.5))}
-body.cyberpunk header{background:rgba(9,5,24,.88);border-bottom:1px solid rgba(0,255,230,.4);box-shadow:0 5px 30px rgba(0,255,230,.1)}
-body.cyberpunk .hero{background:linear-gradient(135deg,rgba(0,255,230,.09),rgba(255,0,170,.08));border:1px solid rgba(0,255,230,.4);box-shadow:0 0 30px rgba(0,255,230,.1)}
-body.cyberpunk .hero h1{text-shadow:0 0 12px rgba(0,255,230,.45)}
-body.cyberpunk .article-card{background:rgba(12,8,29,.88);border:1px solid rgba(0,255,230,.23)}
-body.cyberpunk .article-card:hover{border-color:#00ffe5;box-shadow:0 0 15px rgba(0,255,230,.3),0 0 35px rgba(255,0,170,.12)}
-body.cyberpunk .primary{background:linear-gradient(100deg,#00cfc5,#a900ff);color:#080514;font-weight:bold;box-shadow:0 0 15px rgba(0,255,230,.3)}
-body.cyberpunk button:hover{border-color:#ff36c7;box-shadow:0 0 14px rgba(255,0,170,.25)}
-body.cyberpunk .tag{color:#00ffe5;background:rgba(0,255,230,.09);border-color:rgba(0,255,230,.3);text-shadow:0 0 8px rgba(0,255,230,.4)}
-body.cyberpunk input,body.cyberpunk textarea,body.cyberpunk select{background:rgba(8,5,23,.9);border-color:rgba(0,255,230,.3);color:#f4f0ff}
-body.cyberpunk select option{background:#100b25;color:white}
-body.cyberpunk .category-item{background:rgba(10,8,28,.9);border-color:rgba(0,255,230,.2)}
-body.cyberpunk .category-item.active{background:rgba(0,255,230,.13);border-color:#00ffe5;box-shadow:0 0 15px rgba(0,255,230,.15)}
-body.cyberpunk .notice{border-left-color:#ff36c7;background:rgba(255,0,170,.07)}
-body.cyberpunk .category-panel,body.cyberpunk .modal,body.cyberpunk .read-panel{border:1px solid rgba(0,255,230,.4);box-shadow:0 0 25px rgba(0,255,230,.13),0 0 60px rgba(255,0,170,.08)}
-body.cyberpunk .orb{opacity:.38;filter:blur(100px)}
-body.cyberpunk .cyber-toggle{color:#070510;background:linear-gradient(100deg,#00ffe5,#ff36c7);border-color:transparent;box-shadow:0 0 15px rgba(0,255,230,.35);font-weight:bold}
-::-webkit-scrollbar{width:7px}
-::-webkit-scrollbar-thumb{background:rgba(120,150,210,.45);border-radius:20px}
-body.cyberpunk ::-webkit-scrollbar-thumb{background:linear-gradient(#00ffe5,#ff36c7)}
-@media(max-width:600px){
- header{padding:12px 4%;flex-wrap:wrap}
- .logo{font-size:17px}
- .header-actions{gap:6px}
- .header-actions button{padding:9px 10px;font-size:12px}
- main{width:92%;padding-top:22px}
- .hero{padding:25px}
- .category-grid{grid-template-columns:1fr 1fr}
- .read-panel{padding:18px;max-height:92vh}
- .read-header h2{font-size:21px}
- .modal{padding:19px}
- .article-card:hover{transform:translateY(-3px)}
+
+.menu-button {
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: #333;
+    cursor: pointer;
+    padding: 5px 10px 5px 0;
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.header-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-left: 10px;
+    flex: 1;
+}
+
+.edit-toggle {
+    border: 1px solid #ddd;
+    background: #f8f8f8;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #444;
+}
+
+.edit-toggle.active {
+    background: #e8f4ff;
+    border-color: #4a90e2;
+    color: #1a5fb4;
+}
+
+.mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 20;
+    display: none;
+}
+.mask.show { display: block; }
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 82%;
+    max-width: 390px;
+    height: 100%;
+    background: #f7f7f7;
+    z-index: 30;
+    overflow-y: auto;
+    transition: left 0.22s ease;
+}
+.sidebar.open { left: 0; }
+
+.sidebar-header {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid #e3e3e3;
+    background: #f7f7f7;
+}
+.sidebar-header span { font-size: 17px; font-weight: 600; }
+
+.close-button {
+    border: none;
+    background: none;
+    font-size: 27px;
+    color: #444;
+    cursor: pointer;
+}
+
+.menu-list { padding: 0 0 20px; }
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 25px;
+    border-bottom: 1px solid #e5e5e5;
+    cursor: pointer;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    background: #f7f7f7;
+}
+.menu-item:active { background: #eee; }
+
+.menu-item .name {
+    flex: 1;
+    outline: none;
+}
+.menu-item .name[contenteditable="true"] {
+    background: #fffbe6;
+    border: 1px dashed #f0c000;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.arrow {
+    font-size: 18px;
+    color: #999;
+    font-weight: 300;
+    margin-left: 10px;
+    transition: transform 0.2s;
+}
+.arrow.open { transform: rotate(90deg); }
+
+/* 子菜单 */
+.submenu {
+    display: none;
+    background: #fff;
+}
+.submenu.open { display: block; }
+
+.submenu-item {
+    padding: 12px 25px 12px 40px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+    font-weight: 400;
+}
+.submenu-item:active { background: #f5f5f5; }
+.submenu-item .name {
+    outline: none;
+}
+.submenu-item .name[contenteditable="true"] {
+    background: #fffbe6;
+    border: 1px dashed #f0c000;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.add-category, .add-sub {
+    margin: 12px 25px;
+    padding: 10px;
+    border: 1px dashed #aaa;
+    text-align: center;
+    color: #666;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    display: none;
+}
+.add-category:hover, .add-sub:hover { background: #eee; }
+
+main {
+    padding: 25px 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.page-title { font-size: 23px; font-weight: 600; margin-bottom: 12px; outline: none; }
+.page-subtitle { font-size: 14px; color: #888; margin-bottom: 25px; outline: none; }
+
+.section {
+    margin-top: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e5e5;
+}
+.section h2 { font-size: 18px; font-weight: 600; margin-bottom: 13px; outline: none; }
+.section p { font-size: 15px; line-height: 1.9; color: #555; margin: 8px 0; outline: none; }
+
+.article-card {
+    border: 1px solid #e5e5e5;
+    padding: 16px;
+    margin: 12px 0;
+    background: #fff;
+}
+.article-card h3 { font-size: 16px; margin: 0 0 8px; outline: none; }
+.article-card p { font-size: 14px; color: #888; margin: 0; line-height: 1.7; outline: none; }
+
+.notice {
+    background: #f4f4f4;
+    padding: 14px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555;
+    outline: none;
+}
+
+[contenteditable="true"] {
+    background: #fffbe6 !important;
+    border: 1px dashed #f0c000 !important;
+    border-radius: 3px;
+}
+
+.toolbar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+    gap: 8px;
+    z-index: 50;
+}
+.toolbar.show { display: flex; }
+.toolbar button {
+    border: none;
+    background: #333;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.toolbar button.save { background: #2e7d32; }
+.toolbar button.reset { background: #c62828; }
+
+@media (max-width: 480px) {
+    .sidebar { width: 82%; }
+    main { padding: 22px 18px; }
+}
 </style>
 </head>
 <body>
-<div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
-<header>
- <div class="logo">🧪 药物科普实验室</div>
- <div class="header-actions">
-  <button class="category-trigger" id="categoryBtn"><span id="categoryBtnText">▦ 药物分类</span><span class="arrow">⌄</span></button>
-  <button id="themeBtn" aria-label="切换明暗主题">☀️</button>
-  <button id="cyberBtn" class="cyber-toggle">⚡ 赛博朋克</button>
-  <button class="primary" id="newBtn">＋ 新建</button>
- </div>
-</header>
-<main>
- <section class="hero glass">
-  <h1>探索药物知识<br>了解安全与科学</h1>
-  <p>❌ 误区：“OD 无副作用”
-✅ 纠正：药物可能产生严重不良反应，需遵医嘱使用，不可自行加量或混用。
 
-❌ 误区：“过期药外观无变化可继续用”
-✅ 纠正：过期药的质量和疗效无法保证，应按当地规定妥善处理。</p>
-  <div class="notice">⚠️ 本站仅用于知识科普与学习，不替代医生、药师的专业建议。</div>
- </section>
- <section class="toolbar">
-  <input id="search" placeholder="🔍 搜索文章标题或内容..." aria-label="搜索文章">
-  <button id="exportBtn">导出备份</button><button id="importBtn">导入备份</button>
-  <input type="file" id="fileInput" accept=".json,application/json" hidden>
- </section>
- <section class="articles" id="articles"></section>
+<header>
+    <button class="menu-button" onclick="openMenu()">☰</button>
+    <div class="header-title" id="siteTitle">药物百科</div>
+    <button class="edit-toggle" id="editToggle" onclick="toggleEditMode()">编辑模式</button>
+</header>
+
+<div class="mask" id="mask" onclick="closeMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <span>网站目录</span>
+        <button class="close-button" onclick="closeMenu()">×</button>
+    </div>
+    <div class="menu-list" id="menuList"></div>
+    <div class="add-category" id="addCategoryBtn" onclick="addCategory()">+ 添加一级分类</div>
+</aside>
+
+<main id="content">
+    <div class="page-title" id="homeTitle">药物百科</div>
+    <div class="page-subtitle" id="homeSubtitle">药物知识 · 分类索引 · 科普资料</div>
+
+    <div class="section">
+        <h2 id="homeSec1Title">欢迎来到药物百科</h2>
+        <p id="homeSec1Text">本网站用于整理药物相关的基础知识、分类信息及医学科普资料。</p>
+    </div>
+
+    <div class="section">
+        <h2 id="homeSec2Title">网站内容</h2>
+        <p id="homeSec2Text">通过左上角目录，可以浏览不同类别的药物知识和相关科普文章。</p>
+    </div>
+
+    <div class="notice" id="homeNotice">
+        注意：本站内容仅供医学知识学习和科普参考，不代替医生诊断、处方或专业医疗建议。
+    </div>
 </main>
 
-<div class="category-overlay" id="categoryModal">
- <div class="category-panel glass">
-  <div class="panel-header"><h2>▦ 选择文章分类</h2><button id="closeCategoryBtn">✕</button></div>
-  <div class="category-grid" id="categoryGrid">
-   <button class="category-item active" data-category="全部"><span>📚 全部文章</span><small>查看所有文章</small></button>
-   <button class="category-item" data-category="药物大类"><span>🧬 药物大类</span><small>药物分类知识</small></button>
-   <button class="category-item" data-category="精神学"><span>🧠 精神学</span><small>精神健康科普</small></button>
-   <button class="category-item" data-category="OD药"><span>💊 OD药</span><small>药物安全与风险</small></button>
-   <button class="category-item" data-category="毒品类"><span>⚠️ 毒品类</span><small>危害与预防知识</small></button>
-   <button class="category-item" data-category="实验报告"><span>🔬 实验报告</span><small>学习实验记录</small></button>
-   <button class="category-item" data-category="自定义"><span>📝 自定义</span><small>其他文章分类</small></button>
-  </div>
- </div>
-</div>
-
-<div class="modal-overlay" id="editorModal">
- <div class="modal glass">
-  <div class="panel-header"><h2 id="editorTitle">新建文章</h2><button id="closeEditorBtn">✕</button></div>
-  <form id="articleForm">
-   <div class="form-group"><label for="titleInput">文章标题</label><input id="titleInput" maxlength="120" required placeholder="输入文章标题"></div>
-   <div class="form-group"><label for="categoryInput">文章分类</label><select id="categoryInput"><option>药物大类</option><option>精神学</option><option>OD药</option><option>毒品类</option><option>实验报告</option><option>自定义</option></select></div>
-   <div class="form-group"><label for="contentInput">文章正文</label><textarea id="contentInput" required placeholder="输入文章内容..."></textarea></div>
-   <div class="form-actions"><button type="button" id="cancelEditorBtn">取消</button><button type="submit" class="primary">保存文章</button></div>
-  </form>
- </div>
-</div>
-
-<div class="read-overlay" id="readModal">
- <div class="read-panel glass">
-  <div class="read-header"><div><span class="tag" id="readCategory">文章分类</span><h2 id="readTitle">文章标题</h2></div><button id="closeReadBtn">✕</button></div>
-  <div class="read-divider"></div>
-  <article class="read-content" id="readContent"></article>
-  <div class="read-footer"><button id="backBtn" class="primary">返回文章列表</button></div>
- </div>
+<div class="toolbar" id="toolbar">
+    <button class="save" onclick="saveAll()">保存全部</button>
+    <button class="reset" onclick="resetAll()">恢复默认</button>
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
-const KEY="my_medicine_articles";
-const THEME_KEY="medicine_theme";
-const CYBER_KEY="medicine_cyberpunk";
-const KNOWN_CATEGORIES=["药物大类","精神学","OD药","毒品类","实验报告"];
-let data=[],editingId=null,selectedFilter="全部";
+/* ==================== 默认数据结构（支持多级） ==================== */
+const defaultMenu = [
+    { name: "ADHD药物", children: [] },
+    { name: "Z药物", children: [] },
+    {
+        name: "od药物",
+        children: [
+            "司来吉兰+苯乙胺（OD药物）",
+            "哮喘片（OD药物）",
+            "复方甘草片",
+            "安非他酮（OD药物）",
+            "愈美片/右美沙芬（OD药物）",
+            "愈美片/右美沙芬",
+            "普瑞巴林以及加巴喷丁苯磺酸克利加巴林苯磺酸美洛加巴林",
+            "普瑞巴林+巴氯芬",
+            "普瑞巴林及同类药物",
+            "白兔Bron（OD药物科普）",
+            "美金刚",
+            "金刚烷胺（OD药物）"
+        ]
+    },
+    { name: "其他", children: [] },
+    { name: "其他物质", children: [] },
+    { name: "其他药物", children: [] },
+    { name: "化工索引", children: [] },
+    { name: "服药自杀后悔急救方式", children: [] },
+    { name: "消炎药", children: [] },
+    { name: "清醒梦", children: [] },
+    { name: "苯二氮卓类", children: [] },
+    { name: "药物大类介绍", children: [] },
+    { name: "镇吐药", children: [] }
+];
 
-try{
- const saved=JSON.parse(localStorage.getItem(KEY)||"[]");
- data=Array.isArray(saved)?saved:[];
-}catch(e){data=[]}
+let menuData = [];
+let editMode = false;
+let currentPage = null; // null = 首页
 
-function save(){
- try{localStorage.setItem(KEY,JSON.stringify(data))}
- catch(e){alert("保存失败：浏览器存储空间可能不足，请先导出备份。")}
+/* ==================== 初始化 ==================== */
+function loadData() {
+    const saved = localStorage.getItem("drugWiki_menu");
+    menuData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultMenu));
+
+    const savedHome = localStorage.getItem("drugWiki_home");
+    if (savedHome) {
+        const d = JSON.parse(savedHome);
+        setText("siteTitle", d.siteTitle);
+        setText("homeTitle", d.title);
+        setText("homeSubtitle", d.subtitle);
+        setText("homeSec1Title", d.sec1Title);
+        setText("homeSec1Text", d.sec1Text);
+        setText("homeSec2Title", d.sec2Title);
+        setText("homeSec2Text", d.sec2Text);
+        setText("homeNotice", d.notice);
+    }
+    renderMenu();
 }
-function escapeHTML(str){
- return String(str??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+
+function setText(id, t) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t || "";
 }
-function isKnownCategory(category){return KNOWN_CATEGORIES.includes(category)}
-function render(){
- const keyword=$("search").value.trim().toLowerCase();
- const filtered=data.filter(a=>{
-  const title=String(a.title||"").toLowerCase(),content=String(a.content||"").toLowerCase();
-  const matchSearch=title.includes(keyword)||content.includes(keyword);
-  let matchCategory=true;
-  if(selectedFilter==="自定义")matchCategory=!isKnownCategory(a.category);
-  else if(selectedFilter!=="全部")matchCategory=a.category===selectedFilter;
-  return matchSearch&&matchCategory;
- });
- const container=$("articles");
- if(!filtered.length){
-  container.innerHTML='<div class="empty glass"><div style="font-size:35px">📭</div><p>这里还没有文章</p><p>点击右上角「新建」添加第一篇文章</p></div>';
-  return;
- }
- container.innerHTML=filtered.map(a=>{
-  const content=String(a.content||""),preview=content.length>120?content.slice(0,120)+"……":content;
-  return `<article class="article-card glass">
-   <span class="tag">${escapeHTML(a.category||"未分类")}</span>
-   <h3>${escapeHTML(a.title)}</h3>
-   <div class="content article-preview">${escapeHTML(preview)}</div>
-   <div class="card-actions">
-    <button class="primary" data-action="read" data-id="${escapeHTML(a.id)}">阅读全文 →</button>
-    <button data-action="edit" data-id="${escapeHTML(a.id)}">编辑</button>
-    <button data-action="delete" data-id="${escapeHTML(a.id)}">删除</button>
-   </div>
-  </article>`;
- }).join("");
+function getText(id) {
+    const el = document.getElementById(id);
+    return el ? el.textContent.trim() : "";
 }
 
-/* 分类弹窗 */
-function openCategory(){$("categoryModal").classList.add("show");$("categoryBtn").classList.add("active")}
-function closeCategory(){$("categoryModal").classList.remove("show");$("categoryBtn").classList.remove("active")}
-$("categoryBtn").onclick=openCategory;
-$("closeCategoryBtn").onclick=closeCategory;
-$("categoryModal").addEventListener("click",e=>{if(e.target===$("categoryModal"))closeCategory()});
-$("categoryGrid").addEventListener("click",e=>{
- const btn=e.target.closest("[data-category]");if(!btn)return;
- selectedFilter=btn.dataset.category;
- document.querySelectorAll(".category-item").forEach(item=>item.classList.toggle("active",item.dataset.category===selectedFilter));
- const names={"全部":"全部文章","药物大类":"药物大类","精神学":"精神学","OD药":"OD药","毒品类":"毒品类","实验报告":"实验报告","自定义":"自定义"};
- $("categoryBtnText").textContent="▦ "+names[selectedFilter];
- closeCategory();render();
-});
+/* ==================== 渲染目录（支持展开） ==================== */
+function renderMenu() {
+    const list = document.getElementById("menuList");
+    list.innerHTML = "";
 
-/* 全文阅读 */
-function openRead(id){
- const article=data.find(a=>String(a.id)===String(id));if(!article)return;
- $("readCategory").textContent=article.category||"未分类";
- $("readTitle").textContent=article.title||"无标题";
- $("readContent").textContent=article.content||"";
- $("readContent").scrollTop=0;$("readModal").classList.add("show");
+    menuData.forEach((item, index) => {
+        // 一级
+        const row = document.createElement("div");
+        row.className = "menu-item";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "name";
+        nameSpan.textContent = item.name;
+        if (editMode) {
+            nameSpan.contentEditable = "true";
+            nameSpan.addEventListener("blur", () => {
+                const newName = nameSpan.textContent.trim();
+                if (newName) {
+                    item.name = newName;
+                    saveMenu();
+                } else {
+                    nameSpan.textContent = item.name;
+                }
+            });
+        }
+
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = item.children && item.children.length ? "›" : "›";
+
+        row.appendChild(nameSpan);
+        row.appendChild(arrow);
+
+        // 点击一级：有子项就展开/折叠，没有就跳转
+        row.onclick = function(e) {
+            if (editMode && e.target.classList.contains("name")) return; // 编辑时不触发
+            if (item.children && item.children.length > 0) {
+                const sub = document.getElementById("sub-" + index);
+                const isOpen = sub.classList.contains("open");
+                // 先关掉所有
+                document.querySelectorAll(".submenu").forEach(s => s.classList.remove("open"));
+                document.querySelectorAll(".arrow").forEach(a => a.classList.remove("open"));
+                if (!isOpen) {
+                    sub.classList.add("open");
+                    arrow.classList.add("open");
+                }
+            } else {
+                showPage(item.name);
+            }
+        };
+
+        list.appendChild(row);
+
+        // 子菜单
+        if (item.children && item.children.length > 0) {
+            const sub = document.createElement("div");
+            sub.className = "submenu";
+            sub.id = "sub-" + index;
+
+            item.children.forEach((childName, cIndex) => {
+                const childRow = document.createElement("div");
+                childRow.className = "submenu-item";
+
+                const childSpan = document.createElement("span");
+                childSpan.className = "name";
+                childSpan.textContent = childName;
+                if (editMode) {
+                    childSpan.contentEditable = "true";
+                    childSpan.addEventListener("blur", () => {
+                        const n = childSpan.textContent.trim();
+                        if (n) {
+                            item.children[cIndex] = n;
+                            saveMenu();
+                        } else {
+                            childSpan.textContent = childName;
+                        }
+                    });
+                }
+
+                childRow.appendChild(childSpan);
+                childRow.onclick = function(e) {
+                    if (editMode && e.target.classList.contains("name")) return;
+                    showPage(childName);
+                };
+                sub.appendChild(childRow);
+            });
+
+            // 编辑模式下添加子项按钮
+            if (editMode) {
+                const addSubBtn = document.createElement("div");
+                addSubBtn.className = "add-sub";
+                addSubBtn.style.display = "block";
+                addSubBtn.textContent = "+ 添加子分类";
+                addSubBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    const name = prompt("请输入子分类名称：");
+                    if (name && name.trim()) {
+                        item.children.push(name.trim());
+                        saveMenu();
+                        renderMenu();
+                    }
+                };
+                sub.appendChild(addSubBtn);
+            }
+
+            list.appendChild(sub);
+        }
+    });
 }
-function closeRead(){$("readModal").classList.remove("show")}
-$("closeReadBtn").onclick=closeRead;$("backBtn").onclick=closeRead;
-$("readModal").addEventListener("click",e=>{if(e.target===$("readModal"))closeRead()});
 
-/* 文章卡片操作 */
-$("articles").addEventListener("click",e=>{
- const btn=e.target.closest("[data-action]");if(!btn)return;
- const id=btn.dataset.id,action=btn.dataset.action;
- if(action==="read")openRead(id);
- if(action==="edit")openEditor(id);
- if(action==="delete"&&confirm("确定删除这篇文章吗？")){
-  data=data.filter(a=>String(a.id)!==String(id));save();render();
- }
-});
-
-/* 新建与编辑 */
-function openEditor(id=null){
- editingId=id;$("articleForm").reset();
- if(id!==null){
-  const article=data.find(a=>String(a.id)===String(id));if(!article)return;
-  $("editorTitle").textContent="编辑文章";
-  $("titleInput").value=article.title||"";
-  $("contentInput").value=article.content||"";
-  const category=article.category||"自定义";
-  if(!Array.from($("categoryInput").options).some(o=>o.value===category)){
-   const option=document.createElement("option");option.value=category;option.textContent=category;$("categoryInput").appendChild(option);
-  }
-  $("categoryInput").value=category;
- }else{$("editorTitle").textContent="新建文章";$("categoryInput").value="药物大类"}
- $("editorModal").classList.add("show");
+function saveMenu() {
+    localStorage.setItem("drugWiki_menu", JSON.stringify(menuData));
 }
-function closeEditor(){$("editorModal").classList.remove("show");editingId=null}
-$("newBtn").onclick=()=>openEditor();
-$("closeEditorBtn").onclick=closeEditor;$("cancelEditorBtn").onclick=closeEditor;
-$("editorModal").addEventListener("click",e=>{if(e.target===$("editorModal"))closeEditor()});
-$("articleForm").addEventListener("submit",e=>{
- e.preventDefault();
- const title=$("titleInput").value.trim(),category=$("categoryInput").value,content=$("contentInput").value.trim();
- if(!title||!content)return;
- if(editingId!==null){
-  const article=data.find(a=>String(a.id)===String(editingId));
-  if(article){article.title=title;article.category=category;article.content=content;article.updatedAt=new Date().toISOString()}
- }else{
-  data.unshift({id:Date.now().toString()+Math.random().toString(36).slice(2,8),title,category,content,createdAt:new Date().toISOString()});
- }
- save();closeEditor();render();
-});
 
-/* 搜索 */
-$("search").addEventListener("input",render);
+/* ==================== 编辑模式 ==================== */
+function toggleEditMode() {
+    editMode = !editMode;
+    const btn = document.getElementById("editToggle");
+    const toolbar = document.getElementById("toolbar");
+    const addBtn = document.getElementById("addCategoryBtn");
 
-/* 明暗主题与赛博朋克主题 */
-function applyTheme(theme){
- document.body.classList.toggle("light",theme==="light");
- $("themeBtn").textContent=theme==="light"?"🌙":"☀️";
- localStorage.setItem(THEME_KEY,theme);
+    if (editMode) {
+        btn.textContent = "退出编辑";
+        btn.classList.add("active");
+        toolbar.classList.add("show");
+        addBtn.style.display = "block";
+        enableEditing(true);
+    } else {
+        btn.textContent = "编辑模式";
+        btn.classList.remove("active");
+        toolbar.classList.remove("show");
+        addBtn.style.display = "none";
+        enableEditing(false);
+        saveAll();
+    }
+    renderMenu();
 }
-function applyCyber(enabled){
- document.body.classList.toggle("cyberpunk",enabled);
- $("cyberBtn").textContent=enabled?"⚡ 关闭赛博":"⚡ 赛博朋克";
- localStorage.setItem(CYBER_KEY,enabled?"on":"off");
+
+function enableEditing(on) {
+    const sels = [
+        "#siteTitle", "#homeTitle", "#homeSubtitle",
+        "#homeSec1Title", "#homeSec1Text",
+        "#homeSec2Title", "#homeSec2Text", "#homeNotice",
+        ".page-title", ".page-subtitle", ".section h2", ".section p",
+        ".article-card h3", ".article-card p", ".notice"
+    ];
+    sels.forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+            el.contentEditable = on ? "true" : "false";
+        });
+    });
 }
-applyTheme(localStorage.getItem(THEME_KEY)||"dark");
-applyCyber(localStorage.getItem(CYBER_KEY)==="on");
-$("themeBtn").onclick=()=>{
- const next=document.body.classList.contains("light")?"dark":"light";
- applyTheme(next);
-};
-$("cyberBtn").onclick=()=>{
- applyCyber(!document.body.classList.contains("cyberpunk"));
-};
 
-/* 导出备份 */
-$("exportBtn").onclick=()=>{
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="药物科普实验室备份.json";a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
+function addCategory() {
+    const name = prompt("请输入一级分类名称：");
+    if (name && name.trim()) {
+        menuData.push({ name: name.trim(), children: [] });
+        saveMenu();
+        renderMenu();
+    }
+}
 
-/* 导入备份 */
-$("importBtn").onclick=()=>$("fileInput").click();
-$("fileInput").addEventListener("change",async e=>{
- const file=e.target.files[0];if(!file)return;
- try{
-  const text=await file.text(),imported=JSON.parse(text);
-  if(!Array.isArray(imported))throw new Error("格式错误");
-  const valid=imported.every(a=>a&&typeof a==="object"&&typeof a.title==="string"&&typeof a.content==="string");
-  if(!valid)throw new Error("文章数据不完整");
-  if(confirm("导入会替换当前文章数据，确定继续吗？")){
-   data=imported.map(a=>({id:String(a.id||Date.now()+Math.random()),title:a.title,category:String(a.category||"自定义"),content:a.content,createdAt:a.createdAt||new Date().toISOString()}));
-   save();render();alert("导入成功！");
-  }
- }catch(err){alert("导入失败，请检查 JSON 文件格式。")}
- e.target.value="";
-});
+/* ==================== 保存 / 恢复 ==================== */
+function saveAll() {
+    const homeData = {
+        siteTitle: getText("siteTitle"),
+        title: getText("homeTitle"),
+        subtitle: getText("homeSubtitle"),
+        sec1Title: getText("homeSec1Title"),
+        sec1Text: getText("homeSec1Text"),
+        sec2Title: getText("homeSec2Title"),
+        sec2Text: getText("homeSec2Text"),
+        notice: getText("homeNotice")
+    };
+    localStorage.setItem("drugWiki_home", JSON.stringify(homeData));
 
-/* ESC 关闭弹窗 */
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){closeCategory();closeEditor();closeRead()}
-});
-render();
+    if (currentPage) {
+        localStorage.setItem("drugWiki_page_" + currentPage, document.getElementById("content").innerHTML);
+    }
+    saveMenu();
+    alert("已保存到本地！");
+}
+
+function resetAll() {
+    if (!confirm("确定恢复所有默认内容？本地修改将丢失。")) return;
+    localStorage.clear();
+    location.reload();
+}
+
+/* ==================== 页面切换 ==================== */
+function openMenu() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("mask").classList.add("show");
+}
+function closeMenu() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("mask").classList.remove("show");
+}
+
+function showPage(name) {
+    closeMenu();
+    currentPage = name;
+
+    const saved = localStorage.getItem("drugWiki_page_" + name);
+    if (saved) {
+        document.getElementById("content").innerHTML = saved;
+        if (editMode) enableEditing(true);
+        return;
+    }
+
+    // 默认页面模板
+    document.getElementById("content").innerHTML = `
+        <div class="page-title">${escapeHTML(name)}</div>
+        <div class="page-subtitle">药物百科 / ${escapeHTML(name)}</div>
+
+        <div class="section">
+            <h2>分类介绍</h2>
+            <p>这里用于整理「${escapeHTML(name)}」相关的基础知识、分类资料和医学科普内容。</p>
+        </div>
+
+        <div class="section">
+            <h2>相关资料</h2>
+            <div class="article-card">
+                <h3>${escapeHTML(name)}基础介绍</h3>
+                <p>点击编辑模式后可在这里继续添加完整内容。</p>
+            </div>
+            <div class="article-card">
+                <h3>${escapeHTML(name)}相关知识</h3>
+                <p>这里可以放置相关医学知识与参考资料。</p>
+            </div>
+        </div>
+
+        <div class="notice">
+            本站内容仅供医学知识学习和科普参考，不代替医生诊断、处方或专业医疗建议。
+            如发生误服、过量服药或其他紧急情况，请立即联系急救人员或前往急诊。
+        </div>
+
+        <div class="section">
+            <button onclick="goHome()" style="border:1px solid #ddd;background:#fff;padding:10px 20px;font-size:14px;color:#444;">
+                返回首页
+            </button>
+        </div>
+    `;
+    if (editMode) enableEditing(true);
+}
+
+function goHome() {
+    currentPage = null;
+    location.reload();
+}
+
+function escapeHTML(str) {
+    return str.replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+}
+
+/* 启动 */
+loadData();
 </script>
 </body>
 </html>
